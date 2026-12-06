@@ -128,7 +128,7 @@ describe('glossary', () => {
   });
 });
 
-import { capstones, lessonById, resources } from './index';
+import { capstones, lessonById, placementQuestions, resources } from './index';
 
 describe('capstones and resources', () => {
   it('has three ordered capstones with unique step ids and valid lesson links', () => {
@@ -161,5 +161,17 @@ describe('capstones and resources', () => {
   it('lists resources with https links', () => {
     expect(resources.flatMap((g) => g.items).length).toBeGreaterThanOrEqual(10);
     for (const g of resources) for (const i of g.items) expect(i.url, i.name).toMatch(/^https:\/\//);
+  });
+});
+
+describe('placement answer choices', () => {
+  // With four choices the correct one should be the longest about a quarter of the time.
+  // Much more than that lets a learner pick answers from their wording alone.
+  it('does not give the answer away by length', () => {
+    const longest = placementQuestions.filter((q) => {
+      const lens = q.choices.map((c) => c.text.length);
+      return lens[q.answer] === Math.max(...lens);
+    }).length;
+    expect(longest / placementQuestions.length).toBeLessThan(0.4);
   });
 });

@@ -17,9 +17,9 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: 'DNA', explanation: 'Correct. DNA is the stable, heritable store that is copied and passed to daughter cells.' },
+        { text: 'Messenger RNA', explanation: 'Messenger RNA is a short-lived working copy of a gene. It is made from DNA and broken down within minutes to hours.' },
         { text: 'Protein', explanation: 'Proteins do most of the work in a cell, but they are built from instructions held in DNA and are not copied to offspring as the genome.' },
-        { text: 'Glucose', explanation: 'Glucose is a sugar used for energy. It carries no sequence information.' },
-        { text: 'Lipid', explanation: 'Lipids form membranes and store energy. They do not encode hereditary information.' },
+        { text: 'Glycogen', explanation: 'Glycogen is a long-term store of glucose, used for energy. It carries no sequence information.' },
       ],
     },
     {
@@ -42,10 +42,10 @@ export const placementQuestions: Question[] = [
       prompt: 'Where is most of the DNA in a human cell kept?',
       answer: 2,
       choices: [
-        { text: 'In the ribosomes', explanation: 'Ribosomes build proteins. They are made of RNA and protein and do not store the genome.' },
-        { text: 'In the cell membrane', explanation: 'The membrane is a lipid boundary around the cell. It holds no DNA.' },
+        { text: 'In the mitochondria', explanation: 'Mitochondria hold a small genome of their own, about 16,500 base pairs. The other 3 billion base pairs are elsewhere.' },
+        { text: 'In the cytoplasm', explanation: 'That describes bacteria, which have no nucleus. Human cells enclose their chromosomes in a nucleus.' },
         { text: 'In the nucleus', explanation: 'Correct. The nucleus holds the chromosomes. A small separate genome also sits in the mitochondria.' },
-        { text: 'Floating freely in the cytoplasm', explanation: 'That describes bacteria, which have no nucleus. Human cells enclose their chromosomes in a nucleus.' },
+        { text: 'In the ribosomes', explanation: 'Ribosomes build proteins. They are made of RNA and protein and do not store the genome.' },
       ],
     },
     {
@@ -56,9 +56,9 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: 'DNA → RNA → protein', explanation: 'Correct. DNA is transcribed into RNA, and messenger RNA is translated into protein.' },
+        { text: 'RNA → DNA → protein', explanation: 'RNA can be copied into DNA by reverse transcriptase, but protein is made from RNA, not directly from DNA.' },
+        { text: 'DNA → protein → RNA', explanation: 'Protein is not made directly from DNA, and protein is not a template for RNA.' },
         { text: 'Protein → RNA → DNA', explanation: 'There is no known mechanism that reads a protein sequence back into nucleic acid.' },
-        { text: 'RNA → protein → DNA', explanation: 'Proteins are not used as templates for DNA.' },
-        { text: 'DNA → protein → RNA', explanation: 'Protein is not made directly from DNA; an RNA intermediate is required.' },
       ],
     },
     {
@@ -69,8 +69,8 @@ export const placementQuestions: Question[] = [
       answer: 3,
       choices: [
         { text: 'DNA polymerase', explanation: 'DNA polymerase copies DNA into DNA during replication.' },
-        { text: 'The ribosome', explanation: 'The ribosome reads RNA to build protein. That is translation, not transcription.' },
-        { text: 'Helicase', explanation: 'Helicase unwinds the double helix but does not synthesize RNA.' },
+        { text: 'Reverse transcriptase', explanation: 'Reverse transcriptase works the other way round: it builds DNA from an RNA template.' },
+        { text: 'RNA helicase', explanation: 'RNA helicases unwind folded RNA. They do not synthesize it.' },
         { text: 'RNA polymerase', explanation: 'Correct. RNA polymerase reads the template strand and assembles a complementary RNA.' },
       ],
     },
@@ -81,10 +81,10 @@ export const placementQuestions: Question[] = [
       prompt: 'Humans have roughly 20,000 protein-coding genes but make many more distinct proteins. Which mechanism is a major reason?',
       answer: 1,
       choices: [
-        { text: 'Each gene is present in many slightly different copies in every cell', explanation: 'Most genes are present in two copies per cell, one from each parent. Copy number is not the main source of protein diversity.' },
-        { text: 'Alternative splicing joins different combinations of exons from the same gene', explanation: 'Correct. One pre-mRNA can be spliced in several ways, giving isoforms with different sequences. MAPT (tau) is a well-known example.' },
-        { text: 'Ribosomes read the same mRNA using different genetic codes', explanation: 'The genetic code is the same for every nuclear gene in a cell.' },
-        { text: 'DNA sequences are rewritten in each tissue', explanation: 'With narrow exceptions such as immune-receptor genes, cells in different tissues share the same DNA sequence.' },
+        { text: 'Gene duplication gives each cell several differing copies of most genes', explanation: 'Most genes are present in two copies per cell, one from each parent. Copy number is not the main source of protein diversity.' },
+        { text: 'Alternative splicing joins different combinations of exons from one gene', explanation: 'Correct. One pre-mRNA can be spliced in several ways, giving isoforms with different sequences. MAPT (tau) is a well-known example.' },
+        { text: 'Ribosomes translate each mRNA in all three reading frames in turn', explanation: 'A ribosome starts at the start codon and keeps one reading frame. The other two frames are not normally translated.' },
+        { text: 'Somatic recombination rearranges gene segments differently in each tissue', explanation: 'This happens only in immune-receptor genes of lymphocytes. Other genes keep the same DNA sequence in every tissue.' },
       ],
     },
     {
@@ -94,10 +94,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A single-nucleotide change in a coding region leaves the protein sequence unchanged. What property of the genetic code makes this possible?',
       answer: 2,
       choices: [
-        { text: 'Codons overlap, so each nucleotide is read three times', explanation: 'Codons are read as non-overlapping triplets.' },
-        { text: 'Ribosomes proofread and correct the mRNA', explanation: 'Ribosomes do not edit mRNA sequence.' },
+        { text: 'The code is non-overlapping: each nucleotide belongs to only one codon', explanation: 'True, but it does not explain a silent change. Every nucleotide still contributes to a codon that is read.' },
+        { text: 'The code is nearly universal: most organisms assign codons the same way', explanation: 'True, but this is about sharing the code between species. It does not explain why a changed codon gives the same amino acid.' },
         { text: 'The code is redundant: several codons specify the same amino acid', explanation: 'Correct. There are 61 sense codons for 20 amino acids, so many substitutions, often at the third position, are synonymous.' },
-        { text: 'Only the first nucleotide of each codon is read', explanation: 'All three positions are read, although the third position is the most tolerant of change.' },
+        { text: 'The code is unambiguous: each codon specifies only one amino acid', explanation: 'True, but it is the reverse property. A silent change needs several codons per amino acid, not one amino acid per codon.' },
       ],
     },
     {
@@ -107,10 +107,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A neuron and a pancreatic beta cell in the same person contain essentially the same genome. Why are they so different?',
       answer: 0,
       choices: [
-        { text: 'They express different sets of genes, controlled by transcription factors and chromatin state', explanation: 'Correct. Cell identity comes from which genes are switched on, not from which genes are present.' },
-        { text: 'Each cell type deletes the genes it does not need', explanation: 'Differentiated cells keep the full genome. This is why a skin cell can be reprogrammed into a stem cell.' },
-        { text: 'They use different genetic codes to translate the same mRNAs', explanation: 'The genetic code does not vary between cell types.' },
-        { text: 'They inherited different chromosomes from the parents', explanation: 'Every body cell descends from the same fertilized egg and carries the same chromosomes.' },
+        { text: 'They carry the same genes, but transcription factors and chromatin switch on a different subset', explanation: 'Correct. Cell identity comes from which genes are switched on, not from which genes are present.' },
+        { text: 'They transcribe the same genes, but ribosomes in each cell translate a different subset of mRNAs', explanation: 'The main difference is at transcription. The two cell types make very different sets of mRNAs to begin with.' },
+        { text: 'They make the same proteins, but chaperones in each cell fold them into different shapes', explanation: 'A protein\'s fold is set by its sequence. The two cell types differ in which proteins they make, not in how they fold them.' },
+        { text: 'They carry the same genes, but each cell type uses only the maternal or only the paternal copies', explanation: 'Most genes are expressed from both parental copies in every cell type. Imprinting silences one copy of only a small number of genes.' },
       ],
     },
   ]),
@@ -123,10 +123,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What is an allele?',
       answer: 1,
       choices: [
-        { text: 'A complete set of chromosomes', explanation: 'A complete set of chromosomes is a genome (or, as a picture, a karyotype).' },
-        { text: 'One of the alternative versions of a DNA sequence at a given position or gene', explanation: 'Correct. Different alleles of the same gene differ in sequence and may or may not differ in effect.' },
-        { text: 'A protein made from a gene', explanation: 'That is a gene product. An allele is a version of the DNA sequence itself.' },
-        { text: 'A cell with one copy of each chromosome', explanation: 'That is a haploid cell, such as an egg or sperm.' },
+        { text: 'One complete set of chromosomes inherited from a single parent', explanation: 'That is a haploid set. An allele is a version of the sequence at one place, not a whole set of chromosomes.' },
+        { text: 'One of the alternative versions of a DNA sequence at a given position', explanation: 'Correct. Different alleles of the same gene differ in sequence and may or may not differ in effect.' },
+        { text: 'One of the two identical copies of a chromosome made by replication', explanation: 'That is a sister chromatid.' },
+        { text: 'One of the positions on a chromosome where a particular gene is found', explanation: 'That is a locus. Alleles are the different versions found at a locus.' },
       ],
     },
     {
@@ -137,9 +137,9 @@ export const placementQuestions: Question[] = [
       answer: 2,
       choices: [
         { text: 'One', explanation: 'Only eggs and sperm carry a single copy.' },
-        { text: 'Four', explanation: 'Body cells are diploid: two sets of chromosomes, not four.' },
-        { text: 'Two, one inherited from each parent', explanation: 'Correct. Human body cells are diploid.' },
         { text: 'Twenty-three', explanation: 'Twenty-three is the number of chromosome pairs, not the number of copies of a gene.' },
+        { text: 'Two', explanation: 'Correct. Human body cells are diploid, with one copy inherited from each parent.' },
+        { text: 'Forty-six', explanation: 'Forty-six is the total number of chromosomes in a body cell. Each autosomal gene sits on one pair of them.' },
       ],
     },
     {
@@ -162,10 +162,10 @@ export const placementQuestions: Question[] = [
       prompt: 'Two nucleotides are deleted from the middle of a protein-coding sequence. What is the most likely consequence?',
       answer: 3,
       choices: [
-        { text: 'One amino acid is swapped for another and the rest is unchanged', explanation: 'That describes a missense substitution, where a single base is replaced and the reading frame is kept.' },
-        { text: 'Nothing, because the genetic code is redundant', explanation: 'Redundancy can hide some single-base substitutions. It cannot rescue a shifted reading frame.' },
-        { text: 'Exactly one amino acid is removed', explanation: 'Removing one amino acid cleanly requires deleting three nucleotides, a whole codon.' },
-        { text: 'A frameshift that changes every codon downstream', explanation: 'Correct. Deleting a number of bases that is not a multiple of three shifts the reading frame, usually producing a scrambled and prematurely ended protein.' },
+        { text: 'A missense change that swaps one amino acid and leaves the rest intact', explanation: 'That describes a single-base substitution, where one base is replaced and the reading frame is kept.' },
+        { text: 'A silent change, because the redundant code absorbs the missing bases', explanation: 'Redundancy can hide some single-base substitutions. It cannot rescue a shifted reading frame.' },
+        { text: 'An in-frame deletion that removes one amino acid from the protein', explanation: 'Removing one amino acid cleanly requires deleting three nucleotides, a whole codon.' },
+        { text: 'A frameshift that alters the codons downstream of the deletion', explanation: 'Correct. Deleting a number of bases that is not a multiple of three shifts the reading frame, usually producing a scrambled and prematurely ended protein.' },
       ],
     },
     {
@@ -177,8 +177,8 @@ export const placementQuestions: Question[] = [
       choices: [
         { text: '25%', explanation: '25% is the affected fraction for a recessive condition with two carrier parents.' },
         { text: '50%', explanation: 'Correct. The affected parent passes on either the variant copy or the normal copy, each with probability 1/2, and one copy is enough.' },
+        { text: '75%', explanation: '75% is the affected fraction when both parents carry one copy of a dominant variant.' },
         { text: '100%', explanation: 'That would be true only if the affected parent carried two copies of the variant.' },
-        { text: 'It depends on the sex of the child', explanation: 'Autosomal variants are inherited the same way regardless of sex.' },
       ],
     },
     {
@@ -188,10 +188,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A GWAS for type 2 diabetes reports a genome-wide significant variant. What does this result establish directly?',
       answer: 2,
       choices: [
-        { text: 'That this variant causes type 2 diabetes', explanation: 'The reported variant is often just correlated with the causal one through linkage disequilibrium.' },
-        { text: 'That the nearest gene is the one responsible', explanation: 'The nearest gene is a reasonable first guess but is frequently wrong; many signals act through regulation of more distant genes.' },
-        { text: 'That a variant in this region is statistically associated with the disease', explanation: 'Correct. A GWAS hit marks a region of association. Finding the causal variant and gene takes follow-up work.' },
-        { text: 'That anyone carrying this variant will develop diabetes', explanation: 'Common GWAS variants usually shift risk only slightly. Most carriers never develop the disease because of that one variant.' },
+        { text: 'That the variant changes a protein involved in controlling blood glucose', explanation: 'Most GWAS variants lie outside coding sequence, and the study does not test what a variant does.' },
+        { text: 'That the gene nearest the variant is the one that mediates the disease risk', explanation: 'The nearest gene is a reasonable first guess but is frequently wrong. Many signals act through regulation of more distant genes.' },
+        { text: 'That the variant\'s frequency differs between people with and without diabetes', explanation: 'Correct. A GWAS hit is a statistical association. The reported variant may only be correlated with the causal one, so finding the causal variant and gene takes follow-up work.' },
+        { text: 'That carriers of the variant face a high lifetime risk of developing diabetes', explanation: 'Significance is not effect size. Common GWAS variants usually shift risk only slightly.' },
       ],
     },
     {
@@ -202,9 +202,9 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: 'Non-random association of alleles at different positions, typically nearby on a chromosome', explanation: 'Correct. Nearby alleles tend to be inherited together because recombination rarely separates them.' },
-        { text: 'An imbalance in the number of chromosomes in a cell', explanation: 'That is aneuploidy.' },
-        { text: 'A departure of genotype frequencies from Hardy–Weinberg proportions at one position', explanation: 'Hardy–Weinberg concerns a single locus. LD is about correlation between two or more loci.' },
-        { text: 'Unequal expression of the two copies of a gene', explanation: 'That is allelic imbalance, an expression phenomenon.' },
+        { text: 'Departure of genotype frequencies at a single position from Hardy–Weinberg proportions', explanation: 'Hardy–Weinberg concerns a single locus. LD is about correlation between two or more loci.' },
+        { text: 'Unequal expression of the two alleles of a gene, typically with one parental copy silenced', explanation: 'That is allelic imbalance, or imprinting when it depends on the parent of origin. It concerns expression, not inheritance.' },
+        { text: 'Unequal transmission of the two alleles of a gene from a heterozygous parent to offspring', explanation: 'That is transmission distortion. LD is about alleles at different positions, not the two alleles at one position.' },
       ],
     },
     {
@@ -214,10 +214,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A woman carries a well-established pathogenic variant in GRN, which causes FTD in many families, yet she is healthy at 80. Which term describes this?',
       answer: 3,
       choices: [
-        { text: 'Recessive inheritance', explanation: 'GRN-related FTD is dominantly inherited; one variant copy is enough to confer risk.' },
-        { text: 'Genetic drift', explanation: 'Drift is random change in allele frequencies in a population over generations.' },
-        { text: 'A de novo mutation', explanation: 'De novo means the variant arose new in this person. It says nothing about whether disease develops.' },
-        { text: 'Incomplete (reduced) penetrance', explanation: 'Correct. Penetrance is the fraction of carriers who develop the condition. For GRN it rises with age and is high but not 100%.' },
+        { text: 'Variable expressivity', explanation: 'Expressivity describes how severity or symptoms differ among carriers who are affected. She is not affected at all.' },
+        { text: 'Genetic anticipation', explanation: 'Anticipation is earlier onset or greater severity in successive generations, typical of repeat expansions.' },
+        { text: 'Locus heterogeneity', explanation: 'Locus heterogeneity means variants in different genes can cause the same condition. FTD shows it, but it does not explain a healthy carrier.' },
+        { text: 'Incomplete penetrance', explanation: 'Correct. Penetrance is the fraction of carriers who develop the condition. For GRN it rises with age and is high but not 100%.' },
       ],
     },
   ]),
@@ -233,7 +233,7 @@ export const placementQuestions: Question[] = [
         { text: 'Nucleotides', explanation: 'Nucleotides are the building blocks of DNA and RNA.' },
         { text: 'Amino acids', explanation: 'Correct. Twenty standard amino acids are linked by peptide bonds to make proteins.' },
         { text: 'Fatty acids', explanation: 'Fatty acids are components of lipids.' },
-        { text: 'Simple sugars', explanation: 'Sugars link together into carbohydrates such as glycogen.' },
+        { text: 'Sugars', explanation: 'Sugars link together into carbohydrates such as glycogen.' },
       ],
     },
     {
@@ -256,10 +256,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What does an enzyme do?',
       answer: 2,
       choices: [
-        { text: 'Stores genetic information', explanation: 'That is the role of DNA.' },
-        { text: 'Supplies the energy that makes an unfavorable reaction possible', explanation: 'Enzymes change how fast a reaction runs. They do not change whether it is energetically favorable.' },
-        { text: 'Speeds up a specific chemical reaction without being used up', explanation: 'Correct. Enzymes are catalysts, and almost all of them are proteins.' },
-        { text: 'Forms the outer boundary of the cell', explanation: 'That is the lipid membrane.' },
+        { text: 'Carries a chemical signal from one cell to receptors on another', explanation: 'That describes a hormone or other signaling molecule.' },
+        { text: 'Supplies the energy that lets an unfavorable reaction go forward', explanation: 'Enzymes change how fast a reaction runs. They do not change whether it is energetically favorable.' },
+        { text: 'Speeds up a specific chemical reaction without being used up itself', explanation: 'Correct. Enzymes are catalysts, and almost all of them are proteins.' },
+        { text: 'Binds a specific foreign molecule and marks it for destruction', explanation: 'That describes an antibody.' },
       ],
     },
     {
@@ -269,9 +269,9 @@ export const placementQuestions: Question[] = [
       prompt: 'Which cells produce insulin?',
       answer: 3,
       choices: [
-        { text: 'Liver hepatocytes', explanation: 'The liver is a major target of insulin, not its source.' },
+        { text: 'Acinar cells of the exocrine pancreas', explanation: 'Acinar cells make digestive enzymes that are released into the gut.' },
         { text: 'Alpha cells of the pancreatic islets', explanation: 'Alpha cells make glucagon.' },
-        { text: 'Skeletal muscle cells', explanation: 'Muscle responds to insulin by taking up glucose. It does not make insulin.' },
+        { text: 'PP cells of the pancreatic islets', explanation: 'PP cells make pancreatic polypeptide.' },
         { text: 'Beta cells of the pancreatic islets', explanation: 'Correct. Beta cells sense blood glucose and secrete insulin.' },
       ],
     },
@@ -282,10 +282,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What is the main determinant of the three-dimensional shape a protein folds into?',
       answer: 0,
       choices: [
-        { text: 'Its amino acid sequence', explanation: 'Correct. Under normal cell conditions the sequence encodes the fold, which is why sequence changes can cause misfolding.' },
-        { text: 'The ribosome that made it', explanation: 'Ribosomes are generic machines; the same ribosome makes proteins with very different folds.' },
-        { text: 'The length of its mRNA', explanation: 'mRNA length sets protein length, not shape.' },
-        { text: 'The cell type it is made in', explanation: 'The environment can matter, but the same protein generally adopts the same fold in different cells.' },
+        { text: 'The sequence of its amino acids', explanation: 'Correct. Under normal cell conditions the sequence encodes the fold, which is why sequence changes can cause misfolding.' },
+        { text: 'The chaperones that help it fold', explanation: 'Chaperones prevent aggregation and help a chain reach its fold. They do not decide what the fold is.' },
+        { text: 'The codon usage of its mRNA', explanation: 'Codon choice can affect how fast a protein is made. The final shape is set by the amino acids.' },
+        { text: 'The compartment where it is made', explanation: 'The environment can matter, but the same protein generally adopts the same fold wherever it is made.' },
       ],
     },
     {
@@ -295,10 +295,10 @@ export const placementQuestions: Question[] = [
       prompt: 'How does insulin increase glucose uptake into muscle and fat cells?',
       answer: 1,
       choices: [
-        { text: 'Insulin binds glucose and carries it across the membrane', explanation: 'Insulin is a signal. It never transports glucose itself.' },
-        { text: 'Insulin signaling moves GLUT4 glucose transporters to the cell surface', explanation: 'Correct. Receptor activation leads through PI3K and AKT to vesicles carrying GLUT4 fusing with the plasma membrane.' },
-        { text: 'Insulin enters the cell and switches on glucose-making enzymes', explanation: 'Insulin acts at a surface receptor, and it suppresses rather than promotes glucose production.' },
-        { text: 'Insulin opens pores that let glucose diffuse freely', explanation: 'Glucose crosses membranes through specific transporter proteins, not open pores.' },
+        { text: 'Insulin signaling closes ATP-sensitive potassium channels, drawing glucose in', explanation: 'Closing these channels is how a beta cell responds to glucose and releases insulin. It is not how muscle and fat take glucose up.' },
+        { text: 'Insulin signaling moves GLUT4 glucose transporters from vesicles to the cell surface', explanation: 'Correct. Receptor activation leads through PI3K and AKT to vesicles carrying GLUT4 fusing with the plasma membrane.' },
+        { text: 'Insulin signaling activates SGLT2 sodium-glucose cotransporters in the membrane', explanation: 'SGLT2 reabsorbs glucose in the kidney and is not controlled by insulin. Muscle and fat use GLUT4.' },
+        { text: 'Insulin binds glucose in the blood and carries it across the cell membrane', explanation: 'Insulin is a signal. It binds a receptor on the cell surface and never transports glucose itself.' },
       ],
     },
     {
@@ -308,10 +308,10 @@ export const placementQuestions: Question[] = [
       prompt: 'Which statement best distinguishes type 1 from type 2 diabetes?',
       answer: 2,
       choices: [
-        { text: 'Type 1 is caused by diet; type 2 is purely genetic', explanation: 'Neither half is right. Type 1 is autoimmune, and type 2 reflects both genetic and environmental risk.' },
-        { text: 'Type 1 affects only children; type 2 affects only adults', explanation: 'Type 1 can begin at any age, and type 2 does occur in young people.' },
-        { text: 'Type 1 is autoimmune destruction of beta cells; type 2 is insulin resistance with insulin secretion that cannot keep up', explanation: 'Correct. This is the standard distinction, though real patients do not always fit neatly into two boxes.' },
-        { text: 'In type 1 the body makes too much insulin; in type 2 it makes none', explanation: 'This is reversed and overstated. Type 1 leads to little or no insulin; in type 2, insulin is present but insufficient for the resistance.' },
+        { text: 'Type 1 is insulin resistance that begins in childhood; type 2 is autoimmune loss of beta cells in adults', explanation: 'This is reversed, and age does not define either type. Type 1 can begin at any age, and type 2 does occur in young people.' },
+        { text: 'Type 1 is autoimmune destruction of alpha cells; type 2 is excess glucagon with normal insulin secretion', explanation: 'The cells destroyed in type 1 are beta cells, which make insulin. Type 2 involves insulin secretion that falls short.' },
+        { text: 'Type 1 is autoimmune destruction of beta cells; type 2 is insulin resistance with too little insulin to compensate', explanation: 'Correct. This is the standard distinction, though real patients do not always fit neatly into two boxes.' },
+        { text: 'Type 1 is a single-gene defect in glucose sensing; type 2 is insulin resistance with normal beta cell function', explanation: 'Single-gene defects cause a separate, rarer form (MODY). In type 2, beta cells fail to keep up with the resistance.' },
       ],
     },
     {
@@ -321,10 +321,10 @@ export const placementQuestions: Question[] = [
       prompt: 'In most cases of frontotemporal dementia, post-mortem brain tissue shows abnormal aggregates of which proteins?',
       answer: 3,
       choices: [
-        { text: 'Amyloid-beta in plaques between neurons', explanation: 'Amyloid-beta plaques are the hallmark of Alzheimer disease.' },
-        { text: 'Alpha-synuclein in Lewy bodies', explanation: 'Alpha-synuclein aggregates define Parkinson disease and Lewy body dementia.' },
-        { text: 'Huntingtin with an expanded glutamine tract', explanation: 'That is Huntington disease.' },
-        { text: 'Tau or TDP-43', explanation: 'Correct. Most cases have either tau or TDP-43 pathology; a small fraction show FUS. How the aggregates relate to neuron death is still under study.' },
+        { text: 'Amyloid-beta or SOD1', explanation: 'Amyloid-beta plaques are the hallmark of Alzheimer disease. SOD1 aggregates occur in one genetic form of ALS.' },
+        { text: 'Alpha-synuclein or parkin', explanation: 'Alpha-synuclein aggregates define Parkinson disease and Lewy body dementia. Parkin is a Parkinson gene, not an aggregate found in FTD.' },
+        { text: 'Huntingtin or ataxin-1', explanation: 'These are polyglutamine proteins that aggregate in Huntington disease and spinocerebellar ataxia type 1.' },
+        { text: 'Tau protein or TDP-43', explanation: 'Correct. Most cases have either tau or TDP-43 pathology; a small fraction show FUS. How the aggregates relate to neuron death is still under study.' },
       ],
     },
   ]),
@@ -339,8 +339,8 @@ export const placementQuestions: Question[] = [
       choices: [
         { text: 'The mean', explanation: 'The mean uses every value, so one extreme value can pull it a long way.' },
         { text: 'The median', explanation: 'Correct. The median depends only on the middle of the ordered values.' },
-        { text: 'The range', explanation: 'The range measures spread, and it is defined by the extremes.' },
-        { text: 'The sum', explanation: 'The sum is not a measure of center and changes directly with the outlier.' },
+        { text: 'The midrange', explanation: 'The midrange is the average of the smallest and largest values, so an outlier moves it more than any other summary here.' },
+        { text: 'The root mean square', explanation: 'Squaring gives large values extra weight, so the outlier pulls this even further than it pulls the mean.' },
       ],
     },
     {
@@ -351,22 +351,22 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: 'It becomes more precise', explanation: 'Correct. The standard error falls in proportion to the square root of the sample size.' },
-        { text: 'It becomes more biased', explanation: 'Bias comes from how the sample is drawn, not from its size.' },
-        { text: 'It always gets larger', explanation: 'A larger sample does not push the estimate in any particular direction.' },
-        { text: 'Nothing changes', explanation: 'Sample size directly affects how much the estimate varies from sample to sample.' },
+        { text: 'It becomes less biased', explanation: 'The mean of a random sample is unbiased at any size. Bias comes from how the sample is drawn, not from how large it is.' },
+        { text: 'It becomes more variable', explanation: 'It is the other way round. Estimates from larger samples vary less from sample to sample.' },
+        { text: 'It becomes systematically larger', explanation: 'A larger sample does not push the estimate in any particular direction.' },
       ],
     },
     {
       id: 'pl-stats-e3',
       conceptId: 'stats.confounding',
       difficulty: 1,
-      prompt: 'Across cities, ice cream sales and drowning deaths rise and fall together. What is the most reasonable interpretation?',
+      prompt: 'In a seaside city, monthly ice cream sales and drowning deaths rise and fall together. What is the most reasonable interpretation?',
       answer: 2,
       choices: [
-        { text: 'Eating ice cream causes drowning', explanation: 'A correlation alone does not show that one variable causes the other.' },
-        { text: 'Drowning causes ice cream sales', explanation: 'Reversing the direction does not help; there is no plausible mechanism either way.' },
-        { text: 'A third factor, such as hot weather, drives both', explanation: 'Correct. Hot weather is a confounder: it raises both swimming and ice cream buying.' },
-        { text: 'The correlation must be a calculation error', explanation: 'The correlation can be perfectly real without being causal.' },
+        { text: 'Ice cream causes cramps, so higher sales lead to more drownings', explanation: 'A correlation alone does not show that one variable causes the other, and a simpler explanation is available.' },
+        { text: 'Over enough months, two unrelated series line up by chance', explanation: 'Chance alignment is possible, but both series follow the seasons every year, which points to a shared cause.' },
+        { text: 'A third factor, such as hot weather, drives both of them upward', explanation: 'Correct. Hot weather is a confounder: it raises both swimming and ice cream buying.' },
+        { text: 'Drownings draw crowds to the water, which lifts ice cream sales', explanation: 'Reversing the direction does not help. Nothing suggests that drownings raise ice cream sales.' },
       ],
     },
     {
@@ -376,10 +376,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A test comparing two groups gives p = 0.03. What does this number mean?',
       answer: 3,
       choices: [
-        { text: 'There is a 3% chance the null hypothesis is true', explanation: 'A p-value is computed assuming the null is true. It is not the probability of the null.' },
-        { text: 'There is a 97% chance the effect is real', explanation: 'This is the same misreading from the other side.' },
-        { text: 'The effect is 3% in size', explanation: 'P-values say nothing about how large an effect is.' },
-        { text: 'If there were truly no difference, data at least this extreme would occur about 3% of the time', explanation: 'Correct. A p-value is the probability of the observed or more extreme data under the null hypothesis.' },
+        { text: 'Given the data observed, the chance that there is truly no difference is about 3%', explanation: 'A p-value is computed assuming the null is true. It is not the probability of the null.' },
+        { text: 'If the study were repeated, about 3% of repeats would fail to show the difference', explanation: 'That would depend on the power of the study. A p-value says nothing direct about how often a repeat succeeds.' },
+        { text: 'If the difference is real, its true size lies within about 3% of the estimate', explanation: 'P-values say nothing about how large an effect is or how precisely it is estimated.' },
+        { text: 'If there were no true difference, a result at least this extreme would occur 3% of the time', explanation: 'Correct. A p-value is the probability of the observed or more extreme data under the null hypothesis.' },
       ],
     },
     {
@@ -389,10 +389,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What is the statistical power of a study?',
       answer: 1,
       choices: [
-        { text: 'The probability that a significant result is a true positive', explanation: 'That is the positive predictive value, which also depends on how often tested hypotheses are true.' },
-        { text: 'The probability of detecting an effect, given that it really exists', explanation: 'Correct. Power is 1 minus the type II error rate and rises with sample size and effect size.' },
-        { text: 'The significance threshold chosen before the study', explanation: 'That is alpha, the accepted type I error rate.' },
-        { text: 'The size of the effect being measured', explanation: 'Effect size influences power but is a different quantity.' },
+        { text: 'The probability that a significant result reflects an effect that really exists', explanation: 'That is the positive predictive value, which also depends on how often tested hypotheses are true.' },
+        { text: 'The probability of a significant result, given that the effect really exists', explanation: 'Correct. Power is 1 minus the type II error rate and rises with sample size and effect size.' },
+        { text: 'The probability of a significant result, given that no effect really exists', explanation: 'That is alpha, the type I error rate.' },
+        { text: 'The probability that the effect really exists, given the data that were observed', explanation: 'That is a posterior probability, a Bayesian quantity. Power is defined before any data are seen.' },
       ],
     },
     {
@@ -403,9 +403,9 @@ export const placementQuestions: Question[] = [
       answer: 2,
       choices: [
         { text: '5%', explanation: '5% is the false-positive rate for a single test.' },
-        { text: '20%', explanation: 'The chance compounds across tests and ends up far above 20%.' },
+        { text: '36%', explanation: '36% is the chance of no false positives at all: 0.95^20 ≈ 0.36. The question asks for the opposite event.' },
         { text: '64%', explanation: 'Correct. 1 − 0.95^20 ≈ 0.64. This is why uncorrected multiple testing produces false discoveries.' },
-        { text: '100%', explanation: 'On average you expect one false positive, but there is still a 36% chance of none.' },
+        { text: '100%', explanation: '20 × 0.05 = 1 is the expected number of false positives, not a probability. There is still a 36% chance of none.' },
       ],
     },
     {
@@ -415,10 +415,10 @@ export const placementQuestions: Question[] = [
       prompt: 'An observational study finds that coffee drinkers have more lung cancer. Coffee drinkers also smoke more. In the formal sense, what makes smoking a confounder here?',
       answer: 0,
       choices: [
-        { text: 'It is associated with the exposure, independently affects the outcome, and is not a step on the causal path between them', explanation: 'Correct. All three conditions matter; a variable on the causal path would be a mediator.' },
-        { text: 'It is an effect of lung cancer', explanation: 'A consequence of the outcome is not a confounder. Adjusting for it can introduce bias.' },
-        { text: 'It was measured less accurately than coffee intake', explanation: 'Measurement error is a separate problem.' },
-        { text: 'It is more common than coffee drinking', explanation: 'Prevalence does not define confounding.' },
+        { text: 'It is associated with the exposure, affects the outcome, and does not lie on the causal path between them', explanation: 'Correct. All three conditions matter. Smoking goes with coffee drinking, causes lung cancer, and is not caused by coffee.' },
+        { text: 'It is caused by the exposure, affects the outcome, and so lies on the causal path between them', explanation: 'That describes a mediator. Adjusting for a mediator removes part of the real effect.' },
+        { text: 'It is caused by both the exposure and the outcome, so adjusting for it would create a false link', explanation: 'That describes a collider. A confounder is a cause of the outcome, not a consequence of it.' },
+        { text: 'It changes the strength of the exposure\'s effect, so the effect differs between smokers and non-smokers', explanation: 'That describes an effect modifier (interaction). A confounder distorts the association without changing the true effect.' },
       ],
     },
     {
@@ -428,10 +428,10 @@ export const placementQuestions: Question[] = [
       prompt: 'Why do human GWAS conventionally require p < 5 × 10⁻⁸ for significance?',
       answer: 3,
       choices: [
-        { text: 'Genotyping is so accurate that smaller p-values are easy to obtain', explanation: 'Measurement accuracy is not the reason for the threshold.' },
-        { text: 'GWAS effect sizes are always very large', explanation: 'They are usually small, which is why very large samples are needed to reach this threshold.' },
-        { text: 'It is the smallest number statistical software can represent', explanation: 'Software handles far smaller numbers.' },
-        { text: 'It is roughly 0.05 corrected for about one million independent common-variant tests', explanation: 'Correct. 0.05 / 1,000,000 = 5 × 10⁻⁸. Linkage disequilibrium makes the number of effectively independent tests about a million.' },
+        { text: 'It holds the false discovery rate at 5% among the variants reported as significant', explanation: 'The threshold controls the chance of any false positive across the genome (family-wise error), not the false discovery rate.' },
+        { text: 'It is roughly 0.05 corrected for the three billion base pairs of the human genome', explanation: '0.05 / 3,000,000,000 is about 2 × 10⁻¹¹. Most positions do not vary, and nearby variants are correlated.' },
+        { text: 'It is roughly 0.05 corrected for the 20,000 protein-coding genes in the genome', explanation: '0.05 / 20,000 = 2.5 × 10⁻⁶. That threshold is used for gene-based tests, not single-variant GWAS.' },
+        { text: 'It is roughly 0.05 corrected for about one million independent common variants', explanation: 'Correct. 0.05 / 1,000,000 = 5 × 10⁻⁸. Linkage disequilibrium makes the number of effectively independent tests about a million.' },
       ],
     },
   ]),
@@ -444,10 +444,10 @@ export const placementQuestions: Question[] = [
       prompt: 'Which of these is a testable scientific hypothesis?',
       answer: 1,
       choices: [
-        { text: 'Neurodegeneration is a terrible disease', explanation: 'This is a value statement. No measurement could show it to be false.' },
-        { text: 'Mice lacking the Grn gene have lower lysosomal enzyme activity than normal mice', explanation: 'Correct. It names a comparison and a measurable outcome, so an experiment could contradict it.' },
-        { text: 'Proteins are probably important in the brain somehow', explanation: 'Too vague to test; no result could count against it.' },
-        { text: 'Researchers should study diabetes more', explanation: 'This is a recommendation, not a claim about how the world works.' },
+        { text: 'Lysosomal enzyme activity in mice lacking the Grn gene may or may not differ from normal', explanation: 'Every possible result agrees with this statement, so no experiment could contradict it.' },
+        { text: 'Mice lacking the Grn gene have lower lysosomal enzyme activity than normal mice do', explanation: 'Correct. It names a comparison and a measurable outcome, so an experiment could contradict it.' },
+        { text: 'Mice lacking the Grn gene should be studied for changes in lysosomal enzyme activity', explanation: 'This is a recommendation, not a claim about how the world works.' },
+        { text: 'Lysosomal enzyme activity is somehow involved in what goes wrong in mice lacking Grn', explanation: 'Too vague to test. It predicts no particular result, so none could count against it.' },
       ],
     },
     {
@@ -458,9 +458,9 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: 'To give a baseline so that differences can be attributed to the treatment', explanation: 'Correct. Without a comparison handled identically except for the treatment, you cannot tell what the treatment did.' },
-        { text: 'To increase the total sample size', explanation: 'Controls add samples, but that is a side effect, not their purpose.' },
-        { text: 'To make sure the experiment gives the expected result', explanation: 'Controls guard against fooling yourself. They do not steer the outcome.' },
-        { text: 'To have spare samples in case some are lost', explanation: 'Spare samples are backups, not controls.' },
+        { text: 'To increase the sample size so that small treatment effects reach significance', explanation: 'Controls add samples, but that is a side effect, not their purpose.' },
+        { text: 'To balance unknown differences between subjects before the treatment begins', explanation: 'That is the job of randomization, which decides who goes into which group.' },
+        { text: 'To keep the people measuring outcomes unaware of which subjects were treated', explanation: 'That is blinding. It needs a control group to exist but is a separate safeguard.' },
       ],
     },
     {
@@ -470,10 +470,10 @@ export const placementQuestions: Question[] = [
       prompt: 'You want to know exactly how the experiments in a paper were carried out. Which section do you read?',
       answer: 2,
       choices: [
-        { text: 'Abstract', explanation: 'The abstract is a short summary of the whole paper.' },
-        { text: 'Introduction', explanation: 'The introduction gives background and the question being asked.' },
-        { text: 'Methods', explanation: 'Correct. The methods (often with supplementary material) describe samples, procedures and analysis.' },
+        { text: 'Results', explanation: 'The results report what was found. They usually give only brief notes on how.' },
         { text: 'Discussion', explanation: 'The discussion interprets the results and their limitations.' },
+        { text: 'Methods', explanation: 'Correct. The methods (often with supplementary material) describe samples, procedures and analysis.' },
+        { text: 'Abstract', explanation: 'The abstract is a short summary of the whole paper.' },
       ],
     },
     {
@@ -483,10 +483,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What does a positive control show?',
       answer: 3,
       choices: [
-        { text: 'That the treatment has no effect', explanation: 'A positive control is about the assay, not about the treatment under test.' },
-        { text: 'What the result looks like when nothing is added', explanation: 'That is a negative control.' },
-        { text: 'That the hypothesis is correct', explanation: 'No control can prove the hypothesis.' },
-        { text: 'That the assay can detect an effect when one is known to be present', explanation: 'Correct. If the positive control fails, a negative result from the experiment is uninterpretable.' },
+        { text: 'That the assay gives no signal when the factor being tested is left out', explanation: 'That is a negative control.' },
+        { text: 'That the treatment effect is larger than the variation between replicates', explanation: 'That is what replicates and a statistical test address. A positive control is about the assay, not about the treatment under test.' },
+        { text: 'That the vehicle or solvent used to deliver the treatment has no effect', explanation: 'That is a vehicle control, a kind of negative control.' },
+        { text: 'That the assay can detect a real effect when one is known to be present', explanation: 'Correct. If the positive control fails, a negative result from the experiment is uninterpretable.' },
       ],
     },
     {
@@ -496,10 +496,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A researcher scores brain sections for neuron loss without knowing which animals were treated. What is this blinding meant to prevent?',
       answer: 1,
       choices: [
-        { text: 'Random measurement noise', explanation: 'Blinding does not reduce random noise; replication and better instruments do.' },
+        { text: 'Random error from section to section in the staining', explanation: 'Blinding does not reduce random noise. Replication and better technique do.' },
         { text: 'The scorer\'s expectations biasing the measurements', explanation: 'Correct. Subjective scoring drifts toward what the scorer expects unless group identity is hidden.' },
-        { text: 'Differences between animals at the start of the study', explanation: 'That is the job of randomization.' },
-        { text: 'The need for a control group', explanation: 'Blinding complements controls. It does not replace them.' },
+        { text: 'Baseline differences between the two groups of animals', explanation: 'That is the job of randomization.' },
+        { text: 'Loss of animals from one group during the study', explanation: 'That is attrition. Blinding the scorer does not stop animals dropping out.' },
       ],
     },
     {
@@ -509,10 +509,10 @@ export const placementQuestions: Question[] = [
       prompt: 'An analyst tries several outcome measures, subgroups and outlier rules, then reports only the combination that gave p < 0.05. What is this practice called, and why is it a problem?',
       answer: 0,
       choices: [
-        { text: 'P-hacking; the reported p-value no longer reflects the true false-positive rate', explanation: 'Correct. With enough analytic choices, a "significant" result is likely even when no effect exists.' },
-        { text: 'Sensitivity analysis; it is good practice', explanation: 'A sensitivity analysis reports all the variants to show whether the conclusion is robust. Reporting only the winner is the opposite.' },
-        { text: 'Meta-analysis; it combines too many studies', explanation: 'Meta-analysis pools results across independent studies.' },
-        { text: 'Blinding; it hides information from readers', explanation: 'Blinding hides group labels from the people making measurements.' },
+        { text: 'P-hacking; the reported p-value understates the actual false-positive rate', explanation: 'Correct. With enough analytic choices, a "significant" result is likely even when no effect exists.' },
+        { text: 'Publication bias; the literature then overstates how often effects are real', explanation: 'Publication bias is about which finished studies get published. Here the selection happens inside one analysis.' },
+        { text: 'Overfitting; the fitted model describes noise and predicts new data badly', explanation: 'Overfitting is a model with too much flexibility for the data. The practice described is selective testing and reporting.' },
+        { text: 'Pseudoreplication; the samples are treated as independent when they are not', explanation: 'Pseudoreplication is about non-independent measurements, such as many cells from one animal counted as separate samples.' },
       ],
     },
     {
@@ -522,10 +522,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A compound clears tau aggregates and improves memory in a transgenic mouse model. What is the most defensible conclusion?',
       answer: 2,
       choices: [
-        { text: 'The compound will work in patients', explanation: 'Many treatments that work in mouse models fail in human trials.' },
-        { text: 'Mouse results are irrelevant to human disease', explanation: 'Models are imperfect but informative; most therapies were developed with their help.' },
-        { text: 'It is a promising lead, but the model captures only part of human disease and the result may not translate', explanation: 'Correct. Transgenic mice often overexpress a mutant protein and do not reproduce the full human condition.' },
-        { text: 'Tau aggregation is proven to be the cause of dementia in humans', explanation: 'One result in an engineered model cannot establish causation in people.' },
+        { text: 'It is likely to work in patients, because the transgenic mice carry the human form of tau', explanation: 'Carrying a human gene does not make a mouse a patient. Many treatments that work in mouse models fail in human trials.' },
+        { text: 'It is of little value, because mice do not develop tau aggregates or dementia naturally', explanation: 'Models are imperfect but informative. Most therapies were developed with their help.' },
+        { text: 'It is a promising lead, but the model reproduces only part of the human disease', explanation: 'Correct. Transgenic mice often overexpress a mutant protein and do not reproduce the full human condition, so the result may not translate.' },
+        { text: 'It shows that tau aggregation causes human dementia, though dosing remains to be worked out', explanation: 'One result in an engineered model cannot establish causation in people.' },
       ],
     },
     {
@@ -535,10 +535,10 @@ export const placementQuestions: Question[] = [
       prompt: 'A lab re-runs the authors\' published code on the authors\' published data and gets the same figures. What has been shown?',
       answer: 3,
       choices: [
-        { text: 'The finding is true', explanation: 'A flawed analysis reproduces perfectly well.' },
-        { text: 'The finding has been replicated', explanation: 'Replication usually means obtaining a consistent result from new, independent data.' },
-        { text: 'The study had adequate power', explanation: 'Power depends on sample size and effect size, not on whether code re-runs.' },
-        { text: 'The analysis is computationally reproducible, which is necessary but does not show the finding holds in new data', explanation: 'Correct. Same data plus same code giving the same output is reproducibility; confirmation in new data is replication.' },
+        { text: 'The finding is replicated, because an independent lab arrived at the same result', explanation: 'Replication means obtaining a consistent result from new, independent data. Here the data were the same.' },
+        { text: 'The finding is robust, because it holds up under a different set of analysis choices', explanation: 'No analysis choices were changed. Robustness is shown by varying the analysis and getting the same conclusion.' },
+        { text: 'The finding is valid, because errors in the code would have changed the figures', explanation: 'A flawed analysis reproduces perfectly well. The same errors give the same figures every time.' },
+        { text: 'The finding is reproducible, because the same data and code give the same output', explanation: 'Correct. Same data plus same code giving the same output is computational reproducibility. It is necessary, but it does not show the finding holds in new data.' },
       ],
     },
   ]),
@@ -552,9 +552,9 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: '>', explanation: 'Correct. A line starting with ">" names the record; the lines after it hold the sequence.' },
-        { text: '#', explanation: '"#" marks header and comment lines in formats such as VCF and GFF.' },
+        { text: '##', explanation: '"##" begins the meta-information lines at the top of a VCF file.' },
         { text: '@', explanation: '"@" begins each record in FASTQ and header lines in SAM.' },
-        { text: '//', explanation: 'This is a comment marker in several programming languages, not in FASTA.' },
+        { text: '+', explanation: '"+" begins the separator line between sequence and qualities in a FASTQ record.' },
       ],
     },
     {
@@ -577,10 +577,10 @@ export const placementQuestions: Question[] = [
       prompt: 'In sequencing, what is a "read"?',
       answer: 1,
       choices: [
-        { text: 'A complete chromosome sequence', explanation: 'No current instrument reads a whole human chromosome in one piece as routine output.' },
+        { text: 'The consensus sequence assembled from many overlapping fragments', explanation: 'That is a contig, which is built from many reads.' },
         { text: 'The sequence of one DNA fragment as reported by the instrument', explanation: 'Correct. A run yields millions of reads, each from one fragment, which software then aligns or assembles.' },
-        { text: 'A gene annotated in a database', explanation: 'That is an annotation record.' },
-        { text: 'One pass of a program over an input file', explanation: 'In this field the word refers to sequencer output.' },
+        { text: 'The position in the reference genome where a fragment aligns', explanation: 'That is an alignment, or mapping, of a read.' },
+        { text: 'The number of fragments that cover a given position in the genome', explanation: 'That is read depth, or coverage.' },
       ],
     },
     {
@@ -590,10 +590,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What does a FASTQ file contain that a FASTA file does not?',
       answer: 3,
       choices: [
-        { text: 'Protein sequences', explanation: 'FASTA holds protein sequences routinely; FASTQ is used for sequencing reads.' },
-        { text: 'Genomic coordinates for each sequence', explanation: 'Neither format stores coordinates. Aligned reads with coordinates live in SAM/BAM.' },
-        { text: 'Variant calls', explanation: 'Variant calls are stored in VCF.' },
-        { text: 'A quality score for every base', explanation: 'Correct. Each FASTQ record has four lines, the last being per-base quality encoded as characters.' },
+        { text: 'An identifier line for each record', explanation: 'Both formats have one. It starts with ">" in FASTA and "@" in FASTQ.' },
+        { text: 'A genomic coordinate for each record', explanation: 'Neither format stores coordinates. Aligned reads with coordinates live in SAM/BAM.' },
+        { text: 'A mapping quality for each read', explanation: 'Mapping quality describes an alignment and is stored in SAM/BAM. FASTQ reads are not yet aligned.' },
+        { text: 'A quality score for each base call', explanation: 'Correct. Each FASTQ record has four lines, the last being per-base quality encoded as characters.' },
       ],
     },
     {
@@ -604,9 +604,9 @@ export const placementQuestions: Question[] = [
       answer: 0,
       choices: [
         { text: 'To line up corresponding positions, allowing mismatches and gaps, so similarity can be measured', explanation: 'Correct. An alignment is a hypothesis about which positions correspond, scored for matches, mismatches and gaps.' },
-        { text: 'To sort the two sequences alphabetically', explanation: 'Sorting has nothing to do with alignment.' },
-        { text: 'To compress them for storage', explanation: 'Compression is a separate task.' },
-        { text: 'To translate DNA into protein', explanation: 'Translation maps codons to amino acids and involves only one sequence.' },
+        { text: 'To join overlapping sequences into one longer sequence, resolving mismatches by consensus', explanation: 'That is assembly. It uses alignments between reads but has a different goal.' },
+        { text: 'To find each place where one sequence occurs exactly inside the other, with no mismatches', explanation: 'That is exact string matching. Alignment tolerates mismatches and gaps.' },
+        { text: 'To count the k-mers shared by the two sequences, so similarity can be measured without gaps', explanation: 'That is an alignment-free comparison. It does not say which positions correspond.' },
       ],
     },
     {
@@ -616,10 +616,10 @@ export const placementQuestions: Question[] = [
       prompt: 'How does Smith–Waterman differ from Needleman–Wunsch?',
       answer: 1,
       choices: [
-        { text: 'Smith–Waterman is a fast heuristic; Needleman–Wunsch is exact', explanation: 'Both are exact dynamic programming algorithms. BLAST is the heuristic.' },
-        { text: 'Smith–Waterman finds the best local alignment; Needleman–Wunsch aligns the sequences end to end', explanation: 'Correct. Smith–Waterman floors cell scores at zero and traces back from the highest-scoring cell.' },
-        { text: 'Smith–Waterman works on proteins only', explanation: 'Either algorithm works on any alphabet given a scoring scheme.' },
-        { text: 'Smith–Waterman does not allow gaps', explanation: 'Both allow gaps, with penalties.' },
+        { text: 'Smith–Waterman is a seeded heuristic search; Needleman–Wunsch is exact dynamic programming', explanation: 'Both are exact dynamic programming algorithms. BLAST is the seeded heuristic.' },
+        { text: 'Smith–Waterman finds the best local alignment; Needleman–Wunsch aligns sequences end to end', explanation: 'Correct. Smith–Waterman floors cell scores at zero and traces back from the highest-scoring cell.' },
+        { text: 'Smith–Waterman uses affine gap penalties; Needleman–Wunsch charges the same for each gap position', explanation: 'Either algorithm can use linear or affine gap penalties. The gap model is a separate choice.' },
+        { text: 'Smith–Waterman aligns proteins with substitution matrices; Needleman–Wunsch aligns DNA', explanation: 'Either algorithm works on any alphabet given a scoring scheme.' },
       ],
     },
     {
@@ -629,10 +629,10 @@ export const placementQuestions: Question[] = [
       prompt: 'What does a VCF file record?',
       answer: 2,
       choices: [
-        { text: 'Raw sequencing reads with quality scores', explanation: 'That is FASTQ.' },
-        { text: 'Reads aligned to a reference genome', explanation: 'That is SAM/BAM/CRAM.' },
-        { text: 'Positions where samples differ from a reference, with reference and alternate alleles and per-sample genotypes', explanation: 'Correct. Each data line is one variant site: chromosome, position, REF, ALT, quality, annotations and genotypes.' },
-        { text: 'Gene and exon coordinates', explanation: 'Gene models are stored in GFF/GTF or BED.' },
+        { text: 'Raw sequencing reads, with a base quality score for each position in every read', explanation: 'That is FASTQ.' },
+        { text: 'Reads aligned to a reference, with a mapping position and CIGAR string for each read', explanation: 'That is SAM/BAM/CRAM.' },
+        { text: 'Positions where samples differ from a reference, with alleles and per-sample genotypes', explanation: 'Correct. Each data line is one variant site: chromosome, position, REF, ALT, quality, annotations and genotypes.' },
+        { text: 'Genomic features such as genes and exons, with start and end coordinates for each one', explanation: 'Gene models are stored in GFF/GTF or BED.' },
       ],
     },
     {
@@ -642,9 +642,9 @@ export const placementQuestions: Question[] = [
       prompt: 'Why must RNA-seq read counts be normalized before comparing a gene between samples?',
       answer: 3,
       choices: [
-        { text: 'Raw counts are not integers', explanation: 'Raw counts are integers; normalization is what makes them fractional.' },
-        { text: 'Normalization removes genes that are not expressed', explanation: 'Filtering low-count genes is a separate step.' },
-        { text: 'It converts RNA sequences back to DNA', explanation: 'Conversion to cDNA happens in the lab before sequencing.' },
+        { text: 'Genes differ in length, so raw counts differ between samples even when expression does not', explanation: 'Gene length matters when comparing different genes within a sample. The same gene has the same length in every sample.' },
+        { text: 'Raw counts follow a skewed distribution, so they must be made normal before any test is applied', explanation: 'Normalization here means rescaling, not making data normally distributed. Standard tools model the counts directly.' },
+        { text: 'Many genes have zero counts, so they must be removed before the remaining genes are compared', explanation: 'Filtering low-count genes is a separate step from normalization.' },
         { text: 'Samples are sequenced to different depths, so raw counts differ even when expression does not', explanation: 'Correct. A sample with twice as many total reads shows roughly twice the count for every gene. Normalization corrects for depth and composition.' },
       ],
     },
