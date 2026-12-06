@@ -1,6 +1,8 @@
 import type { Level, StrandId } from '../content/types';
+import type { CapstoneProgress } from './capstone';
 import type { MasteryMap } from './mastery';
 import type { PlacementAnswer, PlacementSession } from './placement';
+import { emptyActivity, type Activity } from './review';
 
 // Persistence layer. The app only talks to the functions below; to move to a
 // different store (IndexedDB, a server), supply another StorageBackend.
@@ -14,6 +16,29 @@ export interface PlacementResult {
   answers: PlacementAnswer[];
 }
 
+export interface LessonProgress {
+  completedAt: string;
+  /** Result of the most recent run through the check questions. */
+  checkCorrect: number;
+  checkTotal: number;
+  /** Every check answered correctly on the first try, on any run. */
+  aced: boolean;
+  challenge?: { correct: number; total: number };
+}
+
+export interface QuestionLogEntry {
+  seen: number;
+  lastSeen: string;
+  lastOutcome: 'correct' | 'wrong' | 'idk';
+}
+
+export interface ExerciseProgress {
+  /** The learner's latest code, restored when they come back. */
+  code: string;
+  attempts: number;
+  solvedAt: string | null;
+}
+
 export interface AppState {
   version: number;
   placement: {
@@ -21,6 +46,14 @@ export interface AppState {
     result: PlacementResult | null;
   };
   mastery: MasteryMap;
+  lessonProgress: Record<string, LessonProgress>;
+  /** Per-question history, used to avoid repeating recently seen questions. */
+  questionLog: Record<string, QuestionLogEntry>;
+  exerciseProgress: Record<string, ExerciseProgress>;
+  /** Capstone id → step id → answer and done flag. */
+  capstoneProgress: Record<string, CapstoneProgress>;
+  /** Day-by-day activity for the streak. */
+  activity: Activity;
 }
 
 export interface StorageBackend {
@@ -46,7 +79,7 @@ export const localStorageBackend: StorageBackend = {
 };
 
 export function emptyState(): AppState {
-  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {} };
+  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {}, exerciseProgress: {}, capstoneProgress: {}, activity: emptyActivity() };
 }
 
 /** Parse saved or imported JSON. Throws with a readable message if it is not usable. */

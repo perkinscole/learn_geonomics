@@ -91,4 +91,16 @@ export const concepts: Concept[] = [
     ['cb.rnaseq', 'RNA-seq', 'Measuring gene expression by sequencing RNA and counting reads per gene.', ['cb.read-mapping']],
     ['cb.differential-expression', 'Differential expression', 'Normalizing counts and testing which genes differ between conditions.', ['cb.rnaseq']],
   ]),
+  ...build('research', [
+    ['res.reading-strategy', 'Reading strategy', 'Reading a paper in passes, in an order chosen for the question you bring to it.'],
+    ['res.paper-walkthrough', 'Paper structure in practice', 'Finding the claim, the evidence and the limits in each section of a real paper.', ['res.reading-strategy']],
+    ['res.hypothesis-design', 'Forming a hypothesis', 'Turning a broad question into a specific, falsifiable prediction.'],
+    ['res.experiment-design', 'Designing an experiment', 'Choosing comparisons, controls, replicates and sample size before collecting data.', ['res.hypothesis-design']],
+    ['res.volcano-manhattan', 'Volcano and Manhattan plots', 'Reading effect size against significance, and significance along the genome.'],
+    ['res.survival-curves', 'Survival curves', 'Kaplan–Meier curves, censoring, median survival and hazard ratios.'],
+    ['res.stat-red-flags', 'Statistical red flags', 'Recognizing pseudoreplication, uncorrected multiple tests and selective reporting.'],
+    ['res.overinterpretation', 'Overinterpretation', 'Significance versus importance, correlation versus cause, and absence of evidence.', ['res.stat-red-flags']],
+    ['res.project-lifecycle', 'Project lifecycle', 'From question to dataset to analysis to write-up, and where the time actually goes.'],
+    ['res.data-management', 'Data and code management', 'Raw data, metadata, version control, environments and quality checks.', ['res.project-lifecycle']],
+  ]),
 ];

@@ -78,8 +78,8 @@ export function band(m: ConceptMastery | undefined): Band {
   return 'learning';
 }
 
-/** Mean score over a set of concepts; unseen concepts count at the prior. */
+/** Mean score over a set of concepts, for display; concepts never answered count as 0. */
 export function meanScore(map: MasteryMap, conceptIds: string[]): number {
   if (conceptIds.length === 0) return 0;
-  return conceptIds.reduce((sum, id) => sum + (map[id]?.score ?? PRIOR_SCORE), 0) / conceptIds.length;
+  return conceptIds.reduce((sum, id) => sum + (map[id] && map[id].attempts > 0 ? map[id].score : 0), 0) / conceptIds.length;
 }

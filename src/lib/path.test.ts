@@ -44,3 +44,30 @@ describe('buildPath on the real outline', () => {
     }
   });
 });
+
+import { recommendNext, researchUnlockRequirement, strandLessonsDone } from './path';
+
+describe('completed lessons, recommendation and research unlocks', () => {
+  it('marks completed lessons and resumes at the next one', () => {
+    const p = buildStrandPath(strand, 'novice', {}, new Set(['l1']));
+    expect(p.map((i) => i.status)).toEqual(['completed', 'start', 'upcoming', 'upcoming']);
+  });
+  it('keeps a lesson completed even if it would also be tested out', () => {
+    expect(buildStrandPath(strand, 'proficient', {}, new Set(['l1']))[0].status).toBe('completed');
+  });
+  it('recommends the strand with the least done, ties to the earlier strand', () => {
+    const levels = Object.fromEntries(strandIds.map((s) => [s, 'novice'])) as Record<StrandId, Level>;
+    expect(recommendNext(buildPath(lessons, levels, {}), strandIds)).toBe('cell-1');
+    const afterOne = buildPath(lessons, levels, {}, new Set(['cell-1']));
+    expect(recommendNext(afterOne, strandIds)).toBe('genetics-1');
+    expect(strandLessonsDone(afterOne)).toBe(1);
+  });
+  it('returns null when every strand is finished', () => {
+    const levels = Object.fromEntries(strandIds.map((s) => [s, 'novice'])) as Record<StrandId, Level>;
+    const all = new Set(lessons.map((l) => l.id));
+    expect(recommendNext(buildPath(lessons, levels, {}, all), strandIds)).toBeNull();
+  });
+  it('opens research lessons two strand lessons apart', () => {
+    expect([1, 2, 3, 4, 5].map(researchUnlockRequirement)).toEqual([0, 2, 4, 6, 8]);
+  });
+});

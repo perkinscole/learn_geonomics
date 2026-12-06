@@ -74,9 +74,9 @@ describe('recordAnswer, band and meanScore', () => {
     expect(band({ ...newMastery(), attempts: 1, score: 0.85 })).toBe('mastered');
   });
 
-  it('averages scores, counting unseen concepts at the prior', () => {
-    const map = { a: { ...newMastery(), score: 0.9 } };
-    expect(meanScore(map, ['a', 'b'])).toBeCloseTo((0.9 + PRIOR_SCORE) / 2);
+  it('averages scores, counting unanswered concepts as zero', () => {
+    const map = { a: { ...newMastery(), attempts: 1, score: 0.9 }, c: newMastery() };
+    expect(meanScore(map, ['a', 'b', 'c'])).toBeCloseTo(0.3);
     expect(meanScore(map, [])).toBe(0);
   });
 });
