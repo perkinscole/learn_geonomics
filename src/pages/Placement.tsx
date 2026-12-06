@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { questionById, strands } from '../content';
-import { totalQuestions } from '../lib/placement';
+import { placementOutcome, totalQuestions } from '../lib/placement';
 import { useStore } from '../state/store';
 
 const DIFFICULTY_LABEL = { 1: 'Easy', 2: 'Medium', 3: 'Hard' } as const;
@@ -29,11 +29,12 @@ export default function Placement() {
   const number = session.answers.length + 1;
   const strand = strands.find((s) => s.id === question.strand)!;
 
-  const submit = (choice: number | null) => {
+  const submit = (choice: number | null, guessed = false) => {
     dispatch({
       type: 'placement/answer',
-      outcome: choice === null ? 'idk' : choice === question.answer ? 'correct' : 'wrong',
+      outcome: placementOutcome(choice, question.answer, guessed),
       selected: choice,
+      guessed,
     });
     setSelected(null);
     window.scrollTo({ top: 0 });
@@ -90,7 +91,10 @@ export default function Placement() {
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button type="button" className="btn btn-primary" disabled={selected === null} onClick={() => submit(selected)}>
-            Submit answer
+            I know this
+          </button>
+          <button type="button" className="btn btn-secondary" disabled={selected === null} onClick={() => submit(selected, true)}>
+            It's a guess
           </button>
           <button type="button" className="btn btn-secondary" onClick={() => submit(null)}>
             I don't know
@@ -99,7 +103,7 @@ export default function Placement() {
       </div>
 
       <p className="muted text-sm">
-        Answers are not marked during placement. You can review every question with explanations on the results screen.
+        Pick <strong>It's a guess</strong> when you are choosing by elimination or by how the options are worded: a right guess is not counted as knowing the material. Answers are not marked during placement. You can review every question with explanations on the results screen.
         Progress is saved, so you can leave and come back.
       </p>
     </div>

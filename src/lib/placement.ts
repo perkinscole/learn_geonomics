@@ -12,6 +12,18 @@ export interface PlacementAnswer {
   outcome: Outcome;
   /** Index of the chosen choice, or null for "I don't know". Kept for the answer review. */
   selected?: number | null;
+  /** True when the learner flagged the answer as a guess. A correct guess is scored as "idk". */
+  guessed?: boolean;
+}
+
+/**
+ * Outcome used for scoring. A correct answer the learner says was a guess does
+ * not count as knowing it, so it is scored like "I don't know".
+ */
+export function placementOutcome(choice: number | null, answer: number, guessed: boolean): Outcome {
+  if (choice === null) return 'idk';
+  if (choice !== answer) return 'wrong';
+  return guessed ? 'idk' : 'correct';
 }
 
 export interface PlacementSession {
@@ -105,6 +117,7 @@ export function answerPlacement(
   outcome: Outcome,
   rng: Rng = Math.random,
   selected: number | null = null,
+  guessed = false,
 ): PlacementSession {
   const q = pool.find((p) => p.id === session.currentQuestionId);
   if (!q) return session;
@@ -116,6 +129,7 @@ export function answerPlacement(
     difficulty: q.difficulty,
     outcome,
     selected,
+    ...(guessed ? { guessed: true } : {}),
   };
   return withNextQuestion(
     {

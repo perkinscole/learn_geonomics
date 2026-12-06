@@ -8,7 +8,7 @@ import { emptyState, loadState, saveState, type AppState } from '../lib/storage'
 
 type Action =
   | { type: 'placement/start' }
-  | { type: 'placement/answer'; outcome: Outcome; selected: number | null }
+  | { type: 'placement/answer'; outcome: Outcome; selected: number | null; guessed?: boolean }
   | { type: 'placement/retake' }
   | { type: 'answer/record'; questionId: string; conceptId: string; difficulty: Difficulty; outcome: Outcome }
   | { type: 'lesson/complete'; lessonId: string; correct: number; total: number; aced: boolean }
@@ -29,7 +29,7 @@ function reducer(state: AppState, action: Action): AppState {
     case 'placement/answer': {
       const current = state.placement.session;
       if (!current) return state;
-      const session = answerPlacement(current, placementQuestions, action.outcome, Math.random, action.selected);
+      const session = answerPlacement(current, placementQuestions, action.outcome, Math.random, action.selected, action.guessed);
       if (!isComplete(session) && session.currentQuestionId) {
         return { ...state, placement: { ...state.placement, session } };
       }

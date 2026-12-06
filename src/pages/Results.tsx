@@ -88,7 +88,7 @@ export default function Results() {
                   </span>
                 </div>
                 <p className="muted mt-1 text-sm">
-                  {right} of {mine.length} correct{idk > 0 ? `, ${idk} marked "I don't know"` : ''} · estimated mastery{' '}
+                  {right} of {mine.length} correct{idk > 0 ? `, ${idk} not known or guessed` : ''} · estimated mastery{' '}
                   {mastery}%
                 </p>
                 <ol className="mt-3 space-y-1.5">
@@ -134,7 +134,7 @@ export default function Results() {
                 <summary className="flex cursor-pointer items-baseline gap-3 px-4 py-3 text-sm">
                   <span className="w-5 shrink-0 text-right tabular-nums text-slate-400">{i + 1}</span>
                   <span className="min-w-0 flex-1">{q.prompt}</span>
-                  <span className={`shrink-0 font-medium ${outcomeClass[a.outcome]}`}>{outcomeLabel[a.outcome]}</span>
+                  <span className={`shrink-0 font-medium ${outcomeClass[a.outcome]}`}>{a.guessed ? (a.outcome === 'idk' ? 'Guessed right, not counted' : 'Guessed wrong') : outcomeLabel[a.outcome]}</span>
                 </summary>
                 <div className="border-t border-slate-200 px-4 py-3 text-sm dark:border-slate-800">
                   <p className="muted text-xs">{strand.name}</p>

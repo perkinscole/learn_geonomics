@@ -8,6 +8,7 @@ import {
   levelFromAnswers,
   levelsByStrand,
   pickQuestion,
+  placementOutcome,
   QUESTIONS_PER_STRAND,
   startPlacement,
   stepDifficulty,
@@ -146,5 +147,24 @@ describe('placement pool', () => {
       expect(count(2)).toBeGreaterThanOrEqual(2);
       expect(count(3)).toBeGreaterThanOrEqual(3);
     }
+  });
+});
+
+describe('guessed answers', () => {
+  it('scores a correct guess as not known', () => {
+    expect(placementOutcome(2, 2, false)).toBe('correct');
+    expect(placementOutcome(2, 2, true)).toBe('idk');
+    expect(placementOutcome(1, 2, true)).toBe('wrong');
+    expect(placementOutcome(null, 2, false)).toBe('idk');
+  });
+
+  it('a strand answered entirely by lucky guesses stays novice', () => {
+    let s = startPlacement(strandIds, placementQuestions, () => 0);
+    while (s.currentQuestionId) {
+      const q = placementQuestions.find((p) => p.id === s.currentQuestionId)!;
+      s = answerPlacement(s, placementQuestions, placementOutcome(q.answer, q.answer, true), () => 0, q.answer, true);
+    }
+    expect(s.answers.every((a) => a.guessed)).toBe(true);
+    expect(new Set(Object.values(levelsByStrand(strandIds, s.answers)))).toEqual(new Set(['novice']));
   });
 });
