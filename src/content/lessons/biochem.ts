@@ -577,7 +577,7 @@ export const biochemLessons: Lesson[] = [
       { type: 'h', text: 'Progranulin and the lysosome' },
       {
         type: 'p',
-        text: '[[Progranulin]], the protein encoded by the GRN gene, is delivered to lysosomes and is needed for them to work normally. Losing one working copy of GRN causes frontotemporal dementia (FTD). Losing both copies causes a different, childhood-to-young-adult disease in which lysosomes fill with undigested material.',
+        text: '[[Progranulin]], the protein encoded by the GRN gene, is delivered to lysosomes and is needed for them to work normally. Losing one working copy of GRN causes frontotemporal dementia (FTD). Losing both copies causes a different, earlier-onset disease in which lysosomes fill with undigested material.',
       },
       {
         type: 'note',
