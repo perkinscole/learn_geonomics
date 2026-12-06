@@ -270,6 +270,10 @@ chr17  example  exon  1001  1100  .  +  .  gene_id "ENSG00000186868"; gene_name 
         caption: 'Same interval, two conventions (toy coordinates)',
       },
       {
+        type: 'p',
+        text: 'Coordinates in all these formats count along the forward strand, and start is never greater than end. A gene on the reverse strand is marked `-` in the strand column, and its biological beginning is then at the larger coordinate.',
+      },
+      {
         type: 'table',
         head: ['Format', 'Coordinates', 'Length of an interval'],
         rows: [
@@ -586,7 +590,7 @@ G-AT` },
         conceptId: 'cb.alignment',
         difficulty: 3,
         prompt:
-          'A student aligns two unrelated random DNA sequences of 1,000 bases with Needleman–Wunsch (match +1, mismatch −1, gap −1) and reports "about 60% identity in the aligned columns, so they are probably homologous". What is the flaw?',
+          'A student aligns two unrelated random DNA sequences of 1,000 bases with Needleman–Wunsch (match +1, mismatch −1, gap −1) and reports "over 70% identity in the aligned columns, so they are probably homologous". What is the flaw?',
         answer: 0,
         choices: [
           { text: 'An optimal aligner maximizes matches by placing gaps, so even random sequences look far better than the 25% expected without gaps. Significance must be judged against what chance produces', explanation: 'Correct. The algorithm always returns its best arrangement, whether or not the sequences are related. A score means something only compared with scores from unrelated sequences.' },
