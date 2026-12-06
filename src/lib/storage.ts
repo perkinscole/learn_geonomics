@@ -14,6 +14,22 @@ export interface PlacementResult {
   answers: PlacementAnswer[];
 }
 
+export interface LessonProgress {
+  completedAt: string;
+  /** Result of the most recent run through the check questions. */
+  checkCorrect: number;
+  checkTotal: number;
+  /** Every check answered correctly on the first try, on any run. */
+  aced: boolean;
+  challenge?: { correct: number; total: number };
+}
+
+export interface QuestionLogEntry {
+  seen: number;
+  lastSeen: string;
+  lastOutcome: 'correct' | 'wrong' | 'idk';
+}
+
 export interface AppState {
   version: number;
   placement: {
@@ -21,6 +37,9 @@ export interface AppState {
     result: PlacementResult | null;
   };
   mastery: MasteryMap;
+  lessonProgress: Record<string, LessonProgress>;
+  /** Per-question history, used to avoid repeating recently seen questions. */
+  questionLog: Record<string, QuestionLogEntry>;
 }
 
 export interface StorageBackend {
@@ -46,7 +65,7 @@ export const localStorageBackend: StorageBackend = {
 };
 
 export function emptyState(): AppState {
-  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {} };
+  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {} };
 }
 
 /** Parse saved or imported JSON. Throws with a readable message if it is not usable. */

@@ -64,4 +64,11 @@ export const lessons: LessonMeta[] = [
     ['Read mapping and variant calling', 'proficient', 10, ['cb.read-mapping', 'cb.variant-calling']],
     ['RNA-seq and differential expression', 'proficient', 10, ['cb.rnaseq', 'cb.differential-expression']],
   ]),
+  ...build('research', [
+    ['How to read a scientific paper', 'novice', 10, ['res.reading-strategy', 'res.paper-walkthrough']],
+    ['From question to hypothesis to experiment', 'novice', 9, ['res.hypothesis-design', 'res.experiment-design']],
+    ['Reading figures: volcano, Manhattan and survival plots', 'novice', 10, ['res.volcano-manhattan', 'res.survival-curves']],
+    ['Common statistical mistakes and how to spot them', 'novice', 9, ['res.stat-red-flags', 'res.overinterpretation']],
+    ['How a computational research project runs', 'novice', 10, ['res.project-lifecycle', 'res.data-management']],
+  ]),
 ];

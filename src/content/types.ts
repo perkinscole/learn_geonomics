@@ -58,3 +58,64 @@ export interface LessonMeta {
   minutes: number;
   conceptIds: string[];
 }
+
+// ---------- Lesson content ----------
+
+/**
+ * Inline text markup understood by the renderer, usable in any `text` field,
+ * list item, table cell, question prompt, choice or explanation:
+ *   **bold**   *italic*   `code`
+ *   [[term]]            link to the glossary entry whose name or alias is "term"
+ *   [[shown text|id]]   link to the glossary entry with that id
+ */
+export type RichText = string;
+
+export type FigureId = 'volcano' | 'manhattan' | 'survival';
+
+export type Block =
+  | { type: 'p'; text: RichText }
+  | { type: 'h'; text: string }
+  | { type: 'list'; items: RichText[]; ordered?: boolean }
+  /** Monospace block for sequences, file excerpts, code or small diagrams. */
+  | { type: 'code'; text: string; caption?: string }
+  | { type: 'table'; head: string[]; rows: RichText[][] }
+  /**
+   * Callout. `key` = the point to remember, `caution` = common mistake,
+   * `open-question` = science that is debated or unknown.
+   */
+  | { type: 'note'; kind: 'key' | 'caution' | 'open-question'; text: RichText }
+  /** One of the built-in example plots. */
+  | { type: 'figure'; figure: FigureId; caption: RichText };
+
+/** A question written inside a lesson. Strand and pool are filled in on load. */
+export interface LessonQuestion {
+  /** "<lessonId>-c1".."-c5" for checks, "<lessonId>-x1".. for challenge questions. */
+  id: string;
+  conceptId: string;
+  difficulty: Difficulty;
+  prompt: RichText;
+  choices: Choice[];
+  answer: number;
+}
+
+export interface Lesson extends LessonMeta {
+  /** One sentence shown in lesson lists. */
+  summary: string;
+  body: Block[];
+  /** CS analogy and, always, where it stops being true. */
+  analogy?: { text: RichText; breaksDown: RichText };
+  workedExample: { title: string; blocks: Block[] };
+  /** 3 to 5 check questions, asked after the reading. */
+  checks: LessonQuestion[];
+  /** Harder questions offered after acing the checks. */
+  challenge: LessonQuestion[];
+}
+
+export interface GlossaryEntry {
+  /** Kebab-case, unique: "linkage-disequilibrium". */
+  id: string;
+  name: string;
+  /** Other spellings that [[...]] links may use, e.g. ["LD"]. */
+  aliases?: string[];
+  definition: string;
+}

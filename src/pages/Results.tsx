@@ -1,8 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { concepts, lessonById, lessons, levelInfo, questionById, strands } from '../content';
+import { concepts, lessonById, levelInfo, questionById, strands } from '../content';
 import type { Level } from '../content';
 import { meanScore } from '../lib/mastery';
-import { buildPath } from '../lib/path';
+import { useProgress } from '../state/selectors';
 import { useStore } from '../state/store';
 
 const LEVELS: Level[] = ['novice', 'developing', 'proficient'];
@@ -24,6 +24,7 @@ export default function Results() {
   const { state, dispatch } = useStore();
   const navigate = useNavigate();
   const result = state.placement.result;
+  const { path } = useProgress();
 
   if (!result) {
     return (
@@ -36,8 +37,6 @@ export default function Results() {
       </div>
     );
   }
-
-  const path = buildPath(lessons, result.levels, state.mastery);
 
   const retake = () => {
     if (!window.confirm('Retake the placement quiz? Your current levels will be replaced when you finish.')) return;
@@ -96,15 +95,19 @@ export default function Results() {
                   {path[strand.id].map((item) => {
                     const lesson = lessonById[item.lessonId];
                     const skipped = item.status === 'tested-out';
+                    const label = item.status === 'start' ? 'Start here' : item.status === 'completed' ? 'Done' : null;
                     return (
                       <li key={item.lessonId} className="flex items-baseline gap-3 text-sm">
                         <span className="w-5 shrink-0 text-right tabular-nums text-slate-400">{lesson.order}</span>
-                        <span className={skipped ? 'text-slate-400 line-through dark:text-slate-500' : ''}>
+                        <Link
+                          to={`/lesson/${lesson.id}`}
+                          className={`hover:underline ${skipped ? 'text-slate-400 line-through dark:text-slate-500' : ''}`}
+                        >
                           {lesson.title}
-                        </span>
-                        {item.status === 'start' && (
+                        </Link>
+                        {label && (
                           <span className="shrink-0 rounded bg-teal-700 px-1.5 py-0.5 text-xs font-semibold text-white dark:bg-teal-400 dark:text-slate-950">
-                            Start here
+                            {label}
                           </span>
                         )}
                         {skipped && <span className="shrink-0 text-xs text-slate-400">Tested out</span>}
@@ -117,7 +120,6 @@ export default function Results() {
             );
           })}
         </div>
-        <p className="muted mt-3 text-sm">Lessons open in the next build stage; this screen shows where each strand will begin.</p>
       </section>
 
       <section>

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { strands } from '../content';
+import { lessonById, strands } from '../content';
+import { useProgress } from '../state/selectors';
 import { QUESTIONS_PER_STRAND } from '../lib/placement';
 import { useStore } from '../state/store';
 
@@ -8,6 +9,8 @@ export default function Home() {
   const navigate = useNavigate();
   const { session, result } = state.placement;
   const total = strands.length * QUESTIONS_PER_STRAND;
+  const { nextLessonId } = useProgress();
+  const nextLesson = nextLessonId ? lessonById[nextLessonId] : null;
 
   const begin = () => {
     dispatch({ type: 'placement/start' });
@@ -27,11 +30,27 @@ export default function Home() {
       <section className="card">
         {result ? (
           <>
-            <h2 className="text-lg font-semibold">Placement complete</h2>
-            <p className="muted mt-1 text-sm">Your levels and learning path are ready.</p>
-            <Link to="/results" className="btn btn-primary mt-4">
-              View results and path
-            </Link>
+            <h2 className="text-lg font-semibold">{nextLesson ? 'Next recommended lesson' : 'All strand lessons done'}</h2>
+            {nextLesson ? (
+              <p className="mt-1">
+                {nextLesson.title} <span className="muted text-sm">· {nextLesson.minutes} min</span>
+              </p>
+            ) : (
+              <p className="muted mt-1 text-sm">You have completed or tested out of every strand lesson.</p>
+            )}
+            <div className="mt-4 flex flex-wrap gap-3">
+              {nextLesson && (
+                <Link to={`/lesson/${nextLesson.id}`} className="btn btn-primary">
+                  Start lesson
+                </Link>
+              )}
+              <Link to="/learn" className="btn btn-secondary">
+                All lessons
+              </Link>
+              <Link to="/results" className="btn btn-secondary">
+                Placement results
+              </Link>
+            </div>
           </>
         ) : session ? (
           <>
@@ -50,9 +69,14 @@ export default function Home() {
               {total} questions, about 10 to 15 minutes. Questions get harder or easier as you answer. If you don't know
               an answer, say so instead of guessing: it gives a more accurate starting point.
             </p>
-            <button type="button" onClick={begin} className="btn btn-primary mt-4">
-              Start placement
-            </button>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <button type="button" onClick={begin} className="btn btn-primary">
+                Start placement
+              </button>
+              <Link to="/learn" className="btn btn-secondary">
+                Browse lessons without placement
+              </Link>
+            </div>
           </>
         )}
       </section>
