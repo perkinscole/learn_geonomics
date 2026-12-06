@@ -1,4 +1,5 @@
 import type { Level, StrandId } from '../content/types';
+import type { CapstoneProgress } from './capstone';
 import type { MasteryMap } from './mastery';
 import type { PlacementAnswer, PlacementSession } from './placement';
 import { emptyActivity, type Activity } from './review';
@@ -49,6 +50,8 @@ export interface AppState {
   /** Per-question history, used to avoid repeating recently seen questions. */
   questionLog: Record<string, QuestionLogEntry>;
   exerciseProgress: Record<string, ExerciseProgress>;
+  /** Capstone id → step id → answer and done flag. */
+  capstoneProgress: Record<string, CapstoneProgress>;
   /** Day-by-day activity for the streak. */
   activity: Activity;
 }
@@ -76,7 +79,7 @@ export const localStorageBackend: StorageBackend = {
 };
 
 export function emptyState(): AppState {
-  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {}, exerciseProgress: {}, activity: emptyActivity() };
+  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {}, exerciseProgress: {}, capstoneProgress: {}, activity: emptyActivity() };
 }
 
 /** Parse saved or imported JSON. Throws with a readable message if it is not usable. */

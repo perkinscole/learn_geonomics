@@ -15,6 +15,7 @@ type Action =
   | { type: 'lesson/challenge'; lessonId: string; correct: number; total: number }
   | { type: 'exercise/save'; exerciseId: string; code: string }
   | { type: 'exercise/attempt'; exerciseId: string; code: string; passed: boolean }
+  | { type: 'capstone/step'; capstoneId: string; stepId: string; answer: string; done: boolean }
   | { type: 'state/replace'; state: AppState }
   | { type: 'state/reset' };
 
@@ -128,6 +129,22 @@ function reducer(state: AppState, action: Action): AppState {
             code: action.code,
             attempts: (prev?.attempts ?? 0) + 1,
             solvedAt: prev?.solvedAt ?? (action.passed ? date.toISOString() : null),
+          },
+        },
+      };
+    }
+    case 'capstone/step': {
+      const prev = state.capstoneProgress[action.capstoneId] ?? {};
+      const wasDone = !!prev[action.stepId]?.done;
+      return {
+        ...state,
+        activity: action.done && !wasDone ? recordActivity(state.activity, toDay(new Date())) : state.activity,
+        capstoneProgress: {
+          ...state.capstoneProgress,
+          [action.capstoneId]: {
+            ...prev,
+            // Once a step is done it stays done, even if the notes are edited later.
+            [action.stepId]: { answer: action.answer, done: wasDone || action.done },
           },
         },
       };

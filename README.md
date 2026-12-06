@@ -9,9 +9,14 @@ npm test        # unit tests for the adaptive logic and content integrity
 npm run build   # typecheck and production build
 ```
 
-## Status
+## What's in it
 
-Built so far: placement quiz and results, 41 lessons with check and challenge questions, per-concept mastery, prerequisite and skip-ahead offers, glossary, research skills track, daily review queue with spaced repetition, a dashboard with strand mastery, streak and next lesson, and nine in-browser Python exercises with automatic checking. Still to come: capstone projects, outside resources page.
+- **Placement quiz:** 24 adaptive questions across six strands, with a level per strand and a learning path that skips what you know.
+- **Lessons:** 41 short lessons (six per strand plus a research skills track), each with an explanation, a CS analogy and where it breaks down, a worked example, check questions and a harder challenge set. 294 questions in total.
+- **Mastery and review:** mastery is tracked per concept and updated on every answer. Missed and shaky concepts return in a daily spaced-repetition queue.
+- **Coding exercises:** nine Python problems that run in the browser (Pyodide) and are checked automatically.
+- **Capstone projects:** three guided projects on public data (GWAS Catalog, ClinVar and gnomAD, GEO), with a checkpoint after each step.
+- **Also:** dashboard, glossary linked from lesson text, a "where to go next" page, light and dark mode, export and import of progress.
 
 ## Layout
 
@@ -36,6 +41,8 @@ The schema is in `src/content/types.ts`. `src/content/index.ts` is the only plac
 | `glossary/<track>.ts` | Glossary entries. All files are merged; on a duplicate id the first file listed in `index.ts` wins. |
 | `questions/placement.ts` | The placement pool. |
 | `exercises.ts` | Coding exercises: prompt, starter code, tests, hints and a reference solution. |
+| `capstones.ts` | Capstone projects: intro, steps with checkpoints, wrap-up. |
+| `resources.ts` | Outside resources for the "where to go next" page. |
 
 ### A lesson
 
@@ -113,6 +120,19 @@ Append an `Exercise` to `src/content/exercises.ts`:
 
 Python runs in the browser through Pyodide, inside a Web Worker. The runtime is served from the installed `pyodide` npm package (see `vite.config.ts`), so exercises work offline and nothing is loaded from a CDN. A run that exceeds 8 seconds is stopped.
 
+### Adding a capstone step or project
+
+A capstone in `src/content/capstones.ts` is an intro, a list of steps and a wrap-up, all made of the same blocks as lessons. Text can include external links as `[text](https://...)`. Each step ends in one checkpoint:
+
+| Type | Checked how |
+|---|---|
+| `choice` | Four choices with explanations, one correct. |
+| `text` | Typed answer compared with `accept`, ignoring case, spaces and punctuation. |
+| `number` | Any number from `min` to `max`. Use a range for values that drift as databases update. |
+| `reflect` | Free-text notes, saved but not graded; `guidance` is shown afterwards for comparison. |
+
+Public databases change, so write steps that say what to look for, and keep auto-checked answers to stable facts.
+
 ## Adaptive logic
 
 | Module | Rule |
@@ -126,4 +146,4 @@ Python runs in the browser through Pyodide, inside a Web Worker. The runtime is 
 
 ## Content accuracy
 
-Lesson content is written to stay within textbook science and marks unsettled questions with "Not settled science" notes. It has not been reviewed by a domain expert, and identifiers, coordinates and figures were not checked against live databases. Treat it as a study aid and verify anything you rely on.
+Lesson content is written to stay within textbook science and marks unsettled questions with "Not settled science" notes. It has not been reviewed by a domain expert, and identifiers, coordinates and figures were not checked against live databases. The capstone instructions were written without access to the databases they use, so page layouts, filter names and a few expected answers may not match what you see. Treat it all as a study aid and verify anything you rely on.

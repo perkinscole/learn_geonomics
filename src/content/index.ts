@@ -1,4 +1,5 @@
 // Single entry point for course content. UI and logic import from here only.
+import { capstones } from './capstones';
 import { concepts } from './concepts';
 import { exercises } from './exercises';
 import { biochemGlossary } from './glossary/biochem';
@@ -16,11 +17,12 @@ import { methodsLessons } from './lessons/methods';
 import { researchLessons } from './lessons/research';
 import { statsLessons } from './lessons/stats';
 import { placementQuestions } from './questions/placement';
-import type { Concept, Exercise, GlossaryEntry, Lesson, LessonQuestion, Question, QuestionPool } from './types';
+import { resources } from './resources';
+import type { Capstone, Concept, Exercise, GlossaryEntry, Lesson, LessonQuestion, Question, QuestionPool } from './types';
 
 export * from './types';
 export { strands, strandIds, levelInfo } from './strands';
-export { concepts, exercises, placementQuestions };
+export { capstones, concepts, exercises, placementQuestions, resources };
 
 /** Every lesson, strand by strand, then the research-skills track. To add a track file, list it here. */
 export const lessons: Lesson[] = [
@@ -86,3 +88,4 @@ export const conceptById: Record<string, Concept> = Object.fromEntries(concepts.
 export const lessonById: Record<string, Lesson> = Object.fromEntries(lessons.map((l) => [l.id, l]));
 export const questionById: Record<string, Question> = Object.fromEntries(questions.map((q) => [q.id, q]));
 export const exerciseById: Record<string, Exercise> = Object.fromEntries(exercises.map((e) => [e.id, e]));
+export const capstoneById: Record<string, Capstone> = Object.fromEntries(capstones.map((c) => [c.id, c]));

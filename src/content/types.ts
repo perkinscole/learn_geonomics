@@ -67,6 +67,7 @@ export interface LessonMeta {
  *   **bold**   *italic*   `code`
  *   [[term]]            link to the glossary entry whose name or alias is "term"
  *   [[shown text|id]]   link to the glossary entry with that id
+ *   [text](https://...)  external link, opened in a new tab
  */
 export type RichText = string;
 
@@ -150,4 +151,48 @@ export interface Exercise {
   hints: RichText[];
   /** Reference solution. Checked against the tests by `npm test`. */
   solution: string;
+}
+
+// ---------- Capstone projects ----------
+
+/**
+ * How a step is checked. Live databases change, so checkpoints either test a
+ * stable fact (`choice`, `text`), accept a range (`number`), or ask for the
+ * learner's own notes (`reflect`), which are saved but not graded.
+ */
+export type Checkpoint =
+  | { type: 'choice'; prompt: RichText; choices: Choice[]; answer: number }
+  | { type: 'text'; prompt: RichText; accept: string[]; explanation: RichText }
+  | { type: 'number'; prompt: RichText; min: number; max: number; explanation: RichText }
+  | { type: 'reflect'; prompt: RichText; guidance: RichText };
+
+export interface CapstoneStep {
+  id: string;
+  title: string;
+  blocks: Block[];
+  checkpoint: Checkpoint;
+}
+
+export interface Capstone {
+  id: string;
+  order: number;
+  title: string;
+  summary: string;
+  /** Rough time for the whole project. */
+  minutes: number;
+  /** Lessons worth doing first. Recommended, not enforced. */
+  lessonIds: string[];
+  /** Public resources the project uses. */
+  sources: { name: string; url: string }[];
+  intro: Block[];
+  steps: CapstoneStep[];
+  wrapUp: Block[];
+}
+
+// ---------- Outside resources ----------
+
+export interface ResourceGroup {
+  title: string;
+  description: string;
+  items: { name: string; url: string; note: string }[];
 }

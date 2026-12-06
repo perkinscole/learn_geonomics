@@ -9,6 +9,9 @@ import Home from './pages/Home';
 import Learn from './pages/Learn';
 import Lesson from './pages/Lesson';
 import Placement from './pages/Placement';
+import Project from './pages/Project';
+import Projects from './pages/Projects';
+import Resources from './pages/Resources';
 import Results from './pages/Results';
 import Review from './pages/Review';
 import Settings from './pages/Settings';
@@ -72,11 +75,11 @@ export default function App() {
             <NavLink to="/code" className={navClass}>
               Code
             </NavLink>
+            <NavLink to="/projects" className={navClass}>
+              Projects
+            </NavLink>
             <NavLink to="/glossary" className={navClass}>
               Glossary
-            </NavLink>
-            <NavLink to="/settings" className={navClass}>
-              Settings
             </NavLink>
           </nav>
           <ThemeToggle />
@@ -92,11 +95,25 @@ export default function App() {
           <Route path="/review" element={<Review />} />
           <Route path="/code" element={<Exercises />} />
           <Route path="/code/:id" element={<Exercise />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<Project />} />
+          <Route path="/resources" element={<Resources />} />
           <Route path="/glossary" element={<Glossary />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <footer className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-1 px-4 pb-10 text-sm">
+        <Link to="/resources" className="muted hover:underline">
+          Where to go next
+        </Link>
+        <Link to="/settings" className="muted hover:underline">
+          Settings and backup
+        </Link>
+        <Link to="/results" className="muted hover:underline">
+          Placement results
+        </Link>
+      </footer>
     </div>
   );
 }

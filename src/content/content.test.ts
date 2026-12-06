@@ -127,3 +127,39 @@ describe('glossary', () => {
     expect(missing).toEqual([]);
   });
 });
+
+import { capstones, lessonById, resources } from './index';
+
+describe('capstones and resources', () => {
+  it('has three ordered capstones with unique step ids and valid lesson links', () => {
+    expect(capstones.length).toBeGreaterThanOrEqual(3);
+    expect(capstones.map((c) => c.order)).toEqual(capstones.map((_, i) => i + 1));
+    for (const c of capstones) {
+      expect(c.steps.length, c.id).toBeGreaterThanOrEqual(4);
+      expect(new Set(c.steps.map((s) => s.id)).size, c.id).toBe(c.steps.length);
+      for (const id of c.lessonIds) expect(lessonById[id], `${c.id} → ${id}`).toBeDefined();
+      for (const s of c.sources) expect(s.url, c.id).toMatch(/^https:\/\//);
+    }
+  });
+  it('has well-formed checkpoints', () => {
+    for (const c of capstones) {
+      for (const s of c.steps) {
+        const cp = s.checkpoint;
+        const where = `${c.id}/${s.id}`;
+        if (cp.type === 'choice') {
+          expect(cp.choices.length, where).toBe(4);
+          expect(cp.answer, where).toBeLessThan(cp.choices.length);
+          expect(cp.choices[cp.answer].explanation.startsWith('Correct'), where).toBe(true);
+        } else if (cp.type === 'text') {
+          expect(cp.accept.length, where).toBeGreaterThan(0);
+        } else if (cp.type === 'number') {
+          expect(cp.min, where).toBeLessThanOrEqual(cp.max);
+        }
+      }
+    }
+  });
+  it('lists resources with https links', () => {
+    expect(resources.flatMap((g) => g.items).length).toBeGreaterThanOrEqual(10);
+    for (const g of resources) for (const i of g.items) expect(i.url, i.name).toMatch(/^https:\/\//);
+  });
+});

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { concepts, lessonById, lessons, levelInfo, strands } from '../content';
+import { capstones, concepts, exercises, lessonById, lessons, levelInfo, strands } from '../content';
+import { stepsDone } from '../lib/capstone';
 import { MasteryBar } from '../components/MasteryBar';
 import { MASTERED, meanScore } from '../lib/mastery';
 import { QUESTIONS_PER_STRAND } from '../lib/placement';
@@ -77,7 +78,13 @@ export default function Home() {
     navigate('/placement');
   };
 
-  const started = !!result || !!session || progress.completed.size > 0 || Object.keys(state.mastery).length > 0;
+  const started =
+    !!result ||
+    !!session ||
+    progress.completed.size > 0 ||
+    Object.keys(state.mastery).length > 0 ||
+    Object.keys(state.exerciseProgress).length > 0 ||
+    Object.keys(state.capstoneProgress).length > 0;
   if (!started) return <Welcome total={total} onBegin={begin} />;
 
   const due = dueConcepts(state.mastery, today);
@@ -205,6 +212,29 @@ export default function Home() {
           )}
           <Link to="/learn" className="btn btn-secondary">
             All lessons
+          </Link>
+        </div>
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        <div className="card">
+          <h2 className="font-semibold">Coding exercises</h2>
+          <p className="muted mt-1 text-sm">
+            {exercises.filter((e) => state.exerciseProgress[e.id]?.solvedAt).length} of {exercises.length} solved. Python
+            in the browser, checked automatically.
+          </p>
+          <Link to="/code" className="btn btn-secondary mt-3">
+            Open exercises
+          </Link>
+        </div>
+        <div className="card">
+          <h2 className="font-semibold">Capstone projects</h2>
+          <p className="muted mt-1 text-sm">
+            {capstones.filter((c) => stepsDone(c, state.capstoneProgress[c.id]) === c.steps.length).length} of{' '}
+            {capstones.length} complete. Guided work on real public data.
+          </p>
+          <Link to="/projects" className="btn btn-secondary mt-3">
+            Open projects
           </Link>
         </div>
       </section>

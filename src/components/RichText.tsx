@@ -48,7 +48,7 @@ function Term({ label, lookup }: { label: string; lookup: string }) {
   );
 }
 
-const TOKEN = /(\[\[[^\]]+\]\]|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g;
+const TOKEN = /(\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g;
 
 /** Renders the inline markup described on the RichText type in content/types.ts. */
 export function RichText({ text }: { text: string }): ReactNode {
@@ -56,6 +56,20 @@ export function RichText({ text }: { text: string }): ReactNode {
     if (part.startsWith('[[') && part.endsWith(']]')) {
       const [label, id] = part.slice(2, -2).split('|');
       return <Term key={i} label={label} lookup={id ?? label} />;
+    }
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(part);
+    if (link) {
+      return (
+        <a
+          key={i}
+          href={link[2]}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-teal-700 underline underline-offset-2 dark:text-teal-300"
+        >
+          {link[1]}
+        </a>
+      );
     }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
