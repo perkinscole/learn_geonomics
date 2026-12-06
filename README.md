@@ -9,6 +9,8 @@ npm test        # unit tests for the adaptive logic and content integrity
 npm run build   # typecheck and production build
 ```
 
+Live at https://perkinscole.github.io/learn_geonomics/ (deployed by `.github/workflows/pages.yml` on every push to `main`; needs Settings, Pages, Source set to "GitHub Actions").
+
 ## What's in it
 
 - **Placement quiz:** 24 adaptive questions across six strands, with a level per strand and a learning path that skips what you know.
