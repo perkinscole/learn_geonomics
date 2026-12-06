@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
-import { lessonById, placementQuestions, strandIds } from '../content';
+import { exerciseById, lessonById, placementQuestions, strandIds } from '../content';
 import type { Difficulty } from '../content';
 import { recordAnswer, type Outcome } from '../lib/mastery';
 import { answerPlacement, isComplete, levelsByStrand, startPlacement } from '../lib/placement';
@@ -13,6 +13,8 @@ type Action =
   | { type: 'answer/record'; questionId: string; conceptId: string; difficulty: Difficulty; outcome: Outcome }
   | { type: 'lesson/complete'; lessonId: string; correct: number; total: number; aced: boolean }
   | { type: 'lesson/challenge'; lessonId: string; correct: number; total: number }
+  | { type: 'exercise/save'; exerciseId: string; code: string }
+  | { type: 'exercise/attempt'; exerciseId: string; code: string; passed: boolean }
   | { type: 'state/replace'; state: AppState }
   | { type: 'state/reset' };
 
@@ -94,6 +96,39 @@ function reducer(state: AppState, action: Action): AppState {
         lessonProgress: {
           ...state.lessonProgress,
           [action.lessonId]: { ...prev, challenge: { correct: action.correct, total: action.total } },
+        },
+      };
+    }
+    case 'exercise/save': {
+      const prev = state.exerciseProgress[action.exerciseId];
+      return {
+        ...state,
+        exerciseProgress: {
+          ...state.exerciseProgress,
+          [action.exerciseId]: { attempts: prev?.attempts ?? 0, solvedAt: prev?.solvedAt ?? null, code: action.code },
+        },
+      };
+    }
+    case 'exercise/attempt': {
+      const prev = state.exerciseProgress[action.exerciseId];
+      const date = new Date();
+      const firstSolve = action.passed && !prev?.solvedAt;
+      const exercise = exerciseById[action.exerciseId];
+      return {
+        ...state,
+        activity: recordActivity(state.activity, toDay(date)),
+        // Solving an exercise for the first time counts as a correct answer on its concept.
+        mastery:
+          firstSolve && exercise
+            ? recordAnswer(state.mastery, exercise.conceptId, exercise.difficulty, 'correct', date.toISOString())
+            : state.mastery,
+        exerciseProgress: {
+          ...state.exerciseProgress,
+          [action.exerciseId]: {
+            code: action.code,
+            attempts: (prev?.attempts ?? 0) + 1,
+            solvedAt: prev?.solvedAt ?? (action.passed ? date.toISOString() : null),
+          },
         },
       };
     }

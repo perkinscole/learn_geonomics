@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { conceptById, lessonById, lessons, questionById, strands, type Lesson as LessonData } from '../content';
+import { conceptById, exercises, lessonById, lessons, questionById, strands, type Lesson as LessonData } from '../content';
 import { Blocks } from '../components/Blocks';
 import { MasteryBar } from '../components/MasteryBar';
 import { QuestionCard } from '../components/QuestionCard';
@@ -34,6 +34,28 @@ function PrerequisiteOffer({ conceptId, lessonId }: { conceptId: string; lessonI
         </Link>
       )}
     </div>
+  );
+}
+
+/** Coding exercises that practise this lesson, if any. */
+function PracticeLinks({ lessonId }: { lessonId: string }) {
+  const { state } = useStore();
+  const mine = exercises.filter((e) => e.lessonId === lessonId);
+  if (mine.length === 0) return null;
+  return (
+    <section className="card">
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">Practise in code</h2>
+      <ul className="mt-2 space-y-1.5 text-[15px]">
+        {mine.map((e) => (
+          <li key={e.id}>
+            <Link to={`/code/${e.id}`} className="text-teal-700 underline dark:text-teal-300">
+              {e.title}
+            </Link>
+            {state.exerciseProgress[e.id]?.solvedAt && <span className="muted ml-2 text-sm">Solved</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -159,6 +181,8 @@ function LessonView({ lesson, startAtChecks }: { lesson: LessonData; startAtChec
           <Blocks blocks={lesson.workedExample.blocks} />
         </section>
 
+        <PracticeLinks lessonId={lesson.id} />
+
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className="btn btn-primary" onClick={() => go('checks')}>
             Start check questions ({lesson.checks.length})
@@ -272,6 +296,8 @@ function LessonView({ lesson, startAtChecks }: { lesson: LessonData; startAtChec
           </ul>
         </section>
       )}
+
+      <PracticeLinks lessonId={lesson.id} />
 
       <section className="flex flex-wrap gap-3">
         {!inChallenge && summary.aced && lesson.challenge.length > 0 && (

@@ -119,3 +119,35 @@ export interface GlossaryEntry {
   aliases?: string[];
   definition: string;
 }
+
+// ---------- Coding exercises ----------
+
+export interface ExerciseTest {
+  /** Python expression evaluated after the learner's code runs, e.g. `gc_content("GGCC")`. */
+  call: string;
+  /** Python expression for the expected value. Floats are compared with a small tolerance. */
+  expected: string;
+  /** Hidden tests show pass or fail only, so the answer cannot be hard-coded. */
+  hidden?: boolean;
+}
+
+export interface Exercise {
+  id: string;
+  /** Position in the list; exercises are ordered easiest first. */
+  order: number;
+  title: string;
+  difficulty: Difficulty;
+  /** The lesson this exercise practises. */
+  lessonId: string;
+  /** Concept credited when the exercise is first solved. */
+  conceptId: string;
+  /** Name of the Python function the learner must define. */
+  functionName: string;
+  prompt: Block[];
+  starterCode: string;
+  tests: ExerciseTest[];
+  /** Revealed one at a time on request. */
+  hints: RichText[];
+  /** Reference solution. Checked against the tests by `npm test`. */
+  solution: string;
+}

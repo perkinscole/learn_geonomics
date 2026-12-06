@@ -31,6 +31,13 @@ export interface QuestionLogEntry {
   lastOutcome: 'correct' | 'wrong' | 'idk';
 }
 
+export interface ExerciseProgress {
+  /** The learner's latest code, restored when they come back. */
+  code: string;
+  attempts: number;
+  solvedAt: string | null;
+}
+
 export interface AppState {
   version: number;
   placement: {
@@ -41,6 +48,7 @@ export interface AppState {
   lessonProgress: Record<string, LessonProgress>;
   /** Per-question history, used to avoid repeating recently seen questions. */
   questionLog: Record<string, QuestionLogEntry>;
+  exerciseProgress: Record<string, ExerciseProgress>;
   /** Day-by-day activity for the streak. */
   activity: Activity;
 }
@@ -68,7 +76,7 @@ export const localStorageBackend: StorageBackend = {
 };
 
 export function emptyState(): AppState {
-  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {}, activity: emptyActivity() };
+  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {}, exerciseProgress: {}, activity: emptyActivity() };
 }
 
 /** Parse saved or imported JSON. Throws with a readable message if it is not usable. */

@@ -11,7 +11,7 @@ npm run build   # typecheck and production build
 
 ## Status
 
-Built so far: placement quiz and results, 41 lessons with check and challenge questions, per-concept mastery, prerequisite and skip-ahead offers, glossary, research skills track, daily review queue with spaced repetition, and a dashboard with strand mastery, streak and next lesson. Still to come: in-browser Python exercises, capstone projects, outside resources page.
+Built so far: placement quiz and results, 41 lessons with check and challenge questions, per-concept mastery, prerequisite and skip-ahead offers, glossary, research skills track, daily review queue with spaced repetition, a dashboard with strand mastery, streak and next lesson, and nine in-browser Python exercises with automatic checking. Still to come: capstone projects, outside resources page.
 
 ## Layout
 
@@ -35,6 +35,7 @@ The schema is in `src/content/types.ts`. `src/content/index.ts` is the only plac
 | `lessons/<track>.ts` | Full lessons for one track, including their questions. |
 | `glossary/<track>.ts` | Glossary entries. All files are merged; on a duplicate id the first file listed in `index.ts` wins. |
 | `questions/placement.ts` | The placement pool. |
+| `exercises.ts` | Coding exercises: prompt, starter code, tests, hints and a reference solution. |
 
 ### A lesson
 
@@ -83,6 +84,34 @@ Inline markup works in any text field: `**bold**`, `*italic*`, `` `code` ``, `[[
 4. Run `npm test`. `src/content/content.test.ts` checks ids, concept references, question shape and that every glossary link resolves, and names the id to fix.
 
 To add a whole track file, also import it in `src/content/index.ts`.
+
+### Adding a coding exercise
+
+Append an `Exercise` to `src/content/exercises.ts`:
+
+```ts
+{
+  id: 'hamming-distance',
+  order: 10,                         // exercises are listed easiest first
+  title: 'Hamming distance',
+  difficulty: 2,
+  lessonId: 'compbio-3',             // the lesson it practises
+  conceptId: 'cb.alignment',         // credited when first solved; must belong to that lesson
+  functionName: 'hamming',           // the function the learner defines
+  prompt: [ /* Block[] */ ],
+  starterCode: 'def hamming(a, b):\n    pass\n',
+  tests: [
+    { call: 'hamming("ACGT", "ACGA")', expected: '1' },
+    { call: 'hamming("", "")', expected: '0', hidden: true },   // hidden: pass/fail only
+  ],
+  hints: ['...'],
+  solution: 'def hamming(a, b):\n    return sum(x != y for x, y in zip(a, b))\n',
+}
+```
+
+`call` and `expected` are Python expressions. Floats are compared with a small tolerance, and a list is accepted where a tuple is expected. `npm test` runs every `solution` against its tests in real Python and checks that the starter code does not already pass.
+
+Python runs in the browser through Pyodide, inside a Web Worker. The runtime is served from the installed `pyodide` npm package (see `vite.config.ts`), so exercises work offline and nothing is loaded from a CDN. A run that exceeds 8 seconds is stopped.
 
 ## Adaptive logic
 

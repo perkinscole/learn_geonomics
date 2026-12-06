@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { dueConcepts, toDay } from './lib/review';
 import { useStore } from './state/store';
+import Exercise from './pages/Exercise';
+import Exercises from './pages/Exercises';
 import Glossary from './pages/Glossary';
 import Home from './pages/Home';
 import Learn from './pages/Learn';
@@ -54,7 +56,7 @@ export default function App() {
           </Link>
           <nav className="order-last -mx-1 flex w-full items-center gap-0.5 overflow-x-auto sm:order-none sm:mx-0 sm:w-auto sm:gap-1" aria-label="Main">
             <NavLink to="/" end className={navClass}>
-              Dashboard
+              Home
             </NavLink>
             <NavLink to="/learn" className={navClass}>
               Learn
@@ -66,6 +68,9 @@ export default function App() {
                   {dueCount}
                 </span>
               )}
+            </NavLink>
+            <NavLink to="/code" className={navClass}>
+              Code
             </NavLink>
             <NavLink to="/glossary" className={navClass}>
               Glossary
@@ -85,6 +90,8 @@ export default function App() {
           <Route path="/learn" element={<Learn />} />
           <Route path="/lesson/:id" element={<Lesson />} />
           <Route path="/review" element={<Review />} />
+          <Route path="/code" element={<Exercises />} />
+          <Route path="/code/:id" element={<Exercise />} />
           <Route path="/glossary" element={<Glossary />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
