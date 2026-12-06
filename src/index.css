@@ -56,3 +56,33 @@ html.dark {
   --viz-ink-2: #9c9c9c;
   --viz-grid: #333c4d;
 }
+
+/* Code editor syntax colors, per theme. Each meets 4.5:1 contrast on the editor background. */
+:root {
+  --code-text: #1e293b;
+  --code-keyword: #7c3aed;
+  --code-string: #0f766e;
+  --code-number: #b45309;
+  --code-comment: #64748b;
+  --code-function: #1d4ed8;
+  --code-builtin: #be185d;
+  --code-operator: #475569;
+  --code-invalid: #b91c1c;
+  --code-gutter: #64748b;
+  --code-active-line: rgb(100 116 139 / 0.08);
+  --code-selection: rgb(13 148 136 / 0.25);
+}
+html.dark {
+  --code-text: #e2e8f0;
+  --code-keyword: #c4b5fd;
+  --code-string: #5eead4;
+  --code-number: #fbbf24;
+  --code-comment: #94a3b8;
+  --code-function: #93c5fd;
+  --code-builtin: #f9a8d4;
+  --code-operator: #cbd5e1;
+  --code-invalid: #fca5a5;
+  --code-gutter: #94a3b8;
+  --code-active-line: rgb(148 163 184 / 0.08);
+  --code-selection: rgb(45 212 191 / 0.25);
+}
