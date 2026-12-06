@@ -159,7 +159,7 @@ const CHR_MB = [248, 242, 198, 190, 182, 171, 159, 145, 138, 134, 135, 133, 114,
 const PEAKS: Record<number, { at: number; height: number }> = {
   3: { at: 0.6, height: 11 },
   6: { at: 0.2, height: 8.6 },
-  10: { at: 0.83, height: 19 },
+  10: { at: 0.6, height: 19 },
   11: { at: 0.15, height: 9.4 },
 };
 
@@ -224,7 +224,7 @@ function Manhattan() {
         </circle>
       ))}
       <line x1={M.left} x2={W - M.right} y1={y(GWS)} y2={y(GWS)} stroke={ink} strokeDasharray="5 4" />
-      <text x={M.left + 6} y={y(GWS) - 5} fill={ink} fontSize={11}>
+      <text x={W - M.right - 4} y={y(GWS) - 5} fill={ink} fontSize={11} textAnchor="end">
         genome-wide significance, p = 5 × 10⁻⁸
       </text>
     </Frame>

@@ -42,9 +42,12 @@ export interface CheckSummary {
   total: number;
   /** All answered correctly: unlocks the challenge and skip-ahead offers. */
   aced: boolean;
+  /** At least half correct: the lesson counts as completed. */
+  passed: boolean;
 }
 
 export function summarizeChecks(outcomes: Outcome[]): CheckSummary {
   const correct = outcomes.filter((o) => o === 'correct').length;
-  return { correct, total: outcomes.length, aced: outcomes.length > 0 && correct === outcomes.length };
+  const total = outcomes.length;
+  return { correct, total, aced: total > 0 && correct === total, passed: total > 0 && correct * 2 >= total };
 }

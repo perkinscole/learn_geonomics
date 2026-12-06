@@ -192,7 +192,9 @@ function LessonView({ lesson, startAtChecks }: { lesson: LessonData; startAtChec
           onDone={(result) => {
             const s = summarizeChecks(result);
             setOutcomes(result);
-            dispatch({ type: 'lesson/complete', lessonId: lesson.id, correct: s.correct, total: s.total, aced: s.aced });
+            if (s.passed) {
+              dispatch({ type: 'lesson/complete', lessonId: lesson.id, correct: s.correct, total: s.total, aced: s.aced });
+            }
             go('summary');
           }}
         />
@@ -235,7 +237,9 @@ function LessonView({ lesson, startAtChecks }: { lesson: LessonData; startAtChec
               : 'Challenge questions are meant to stretch. Missed concepts will come back in review.'
             : shown.aced
               ? 'Every question right. You can take a harder set, or move on quickly.'
-              : 'The lesson is marked complete. Concepts you missed stay flagged as shaky and will come back in review.'}
+              : shown.passed
+                ? 'The lesson is marked complete. Concepts you missed stay flagged as shaky and will come back in review.'
+                : 'Not complete yet: a lesson counts as done once at least half the checks are right. Reread it, or try the simpler lesson suggested below, then retry.'}
         </p>
         <div className="mt-5">
           <ConceptMastery lesson={lesson} />
@@ -280,7 +284,7 @@ function LessonView({ lesson, startAtChecks }: { lesson: LessonData; startAtChec
             Skip ahead: test out of "{next.title}"
           </Link>
         )}
-        {next && (!summary.aced || inChallenge) && (
+        {next && ((summary.passed && !summary.aced) || inChallenge) && (
           <Link to={`/lesson/${next.id}`} className="btn btn-primary">
             Next lesson: {next.title}
           </Link>

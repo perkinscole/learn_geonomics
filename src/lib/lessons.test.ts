@@ -47,8 +47,13 @@ describe('nextLessonInStrand and summarizeChecks', () => {
     expect(nextLessonInStrand(lessons, 'cell-3')).toBeNull();
   });
   it('marks a run as aced only when everything is correct', () => {
-    expect(summarizeChecks(['correct', 'correct'])).toEqual({ correct: 2, total: 2, aced: true });
+    expect(summarizeChecks(['correct', 'correct'])).toEqual({ correct: 2, total: 2, aced: true, passed: true });
     expect(summarizeChecks(['correct', 'idk']).aced).toBe(false);
     expect(summarizeChecks([]).aced).toBe(false);
+  });
+  it('passes a run with at least half correct', () => {
+    expect(summarizeChecks(['correct', 'correct', 'wrong', 'idk']).passed).toBe(true);
+    expect(summarizeChecks(['correct', 'wrong', 'wrong', 'idk']).passed).toBe(false);
+    expect(summarizeChecks([]).passed).toBe(false);
   });
 });

@@ -773,5 +773,785 @@ export const methodsLessons: Lesson[] = [
     ],
   },
 
-  // @@PART2@@
+  // ------------------------------------------------------------------ 4
+  {
+    id: 'methods-4',
+    strand: 'methods',
+    order: 4,
+    tier: 'developing',
+    title: 'Model systems and human cohorts',
+    minutes: 9,
+    conceptIds: ['met.model-systems', 'met.cohorts'],
+    summary:
+      'Cells, mice and donated tissue let you manipulate biology but only approximate human disease, while cohorts and biobanks show real human disease that you can only observe.',
+    body: [
+      { type: 'h', text: 'Why not just study patients' },
+      {
+        type: 'p',
+        text: 'You cannot take samples from the brain of a living person at will, or switch off a gene in a person to see what happens. So researchers use a [[model system]]: something simpler that can be manipulated and is assumed to share the relevant biology with the human disease. Every model trades realism for control.',
+      },
+      { type: 'h', text: 'Experimental models' },
+      {
+        type: 'table',
+        head: ['System', 'What it is', 'Main limits'],
+        rows: [
+          [
+            '[[Cell line]]',
+            'Cells that divide indefinitely in a dish, such as HeLa. Cheap, fast and uniform.',
+            'Usually not the cell type the disease affects. Genetically abnormal. No ageing.',
+          ],
+          [
+            '[[iPSC]]-derived neurons',
+            'Skin or blood cells from a person, reprogrammed into stem cells and then turned into neurons. They carry the genome of that person.',
+            'The neurons resemble immature ones, while FTD takes decades to appear. Slow and costly.',
+          ],
+          [
+            '[[Transgenic]] mouse',
+            'A mouse with an added gene, often a mutant human one such as MAPT, which encodes the [[tau]] protein.',
+            'The added gene is often made at far above normal levels. A mouse lives about two years.',
+          ],
+          ['[[Knockout]] mouse', 'A mouse with one gene disabled.', 'Losing a gene can have different effects in mice and in humans.'],
+          [
+            '[[Post-mortem tissue]]',
+            'Brain or pancreas donated after death. The real human disease.',
+            'One snapshot, usually of the end stage. Molecules degrade after death.',
+          ],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Two examples of mismatch. People with one faulty copy of GRN develop FTD, but mice with one faulty copy of the equivalent gene show much milder changes. In diabetes, widely used obese mouse strains owe their condition to a single broken gene in appetite control, while human type 2 diabetes arises from many variants of small effect plus environment. Mouse and human [[islets]], the pancreas cell clusters that contain insulin-producing beta cells, also differ in layout.',
+      },
+      { type: 'h', text: 'Human cohorts and biobanks' },
+      {
+        type: 'p',
+        text: 'A [[cohort]] is a defined group of people followed over time, with data collected before anyone knows who will get sick. A [[biobank]] stores biological samples, such as blood or DNA, with linked health data. [[UK Biobank]] is both: about 500,000 volunteers, aged 40 to 69 when recruited, with genetic data, questionnaires and linked medical records.',
+      },
+      {
+        type: 'p',
+        text: 'Cohorts show human disease as it actually develops. Their limits are different:',
+      },
+      {
+        type: 'list',
+        items: [
+          'They are observational. You can find associations but cannot intervene.',
+          'Volunteers tend to be healthier and wealthier than average, and in UK Biobank most are of European ancestry, so results may not transfer.',
+          'A rare disease such as FTD yields few cases even in a huge cohort. A common one such as type 2 diabetes yields tens of thousands.',
+          'Use is bound by the [[informed consent]] participants gave. Access needs an approved application.',
+        ],
+      },
+      {
+        type: 'note',
+        kind: 'caution',
+        text: 'A "mouse model of FTD" is a mouse with some features of FTD, not a mouse with FTD. Many treatments that worked in mice have failed in human trials.',
+      },
+      {
+        type: 'note',
+        kind: 'key',
+        text: 'No single system is enough. A finding is convincing when it holds across systems with different weaknesses, for example human genetics, patient-derived cells and an animal model.',
+      },
+    ],
+    analogy: {
+      text: 'A model system is like a staging environment or an emulator: you can break things, attach probes and rerun at will, none of which is allowed in production. A cohort is like production telemetry: real behavior at real scale, but read-only.',
+      breaksDown:
+        'A staging environment is built from the same source code as production, so you can list exactly how the two differ. A mouse or a dish of cells was not built from the human specification. It is a different system that shares ancestry with the human one, and nobody can list all the differences in advance. You only learn whether the model was faithful when the result is checked in people.',
+    },
+    workedExample: {
+      title: 'How many cases will a cohort give you?',
+      blocks: [
+        {
+          type: 'p',
+          text: 'You have access to a cohort of 500,000 adults and want to study two diseases. The rates are round, illustrative figures, not exact epidemiology.',
+        },
+        {
+          type: 'table',
+          head: ['Disease', 'Assumed share who develop it during follow-up', 'Expected cases'],
+          rows: [
+            ['Type 2 diabetes', '6%', '500,000 × 0.06 = 30,000'],
+            ['FTD', '0.02% (1 in 5,000)', '500,000 × 0.0002 = 100'],
+          ],
+        },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'For diabetes, 30,000 cases is enough to test millions of genetic variants and still detect small effects.',
+            'For FTD, 100 cases is too few for that. FTD also has genetic subtypes. If roughly one case in ten carries a GRN variant, that is about 10 people.',
+            'Diagnoses come from linked hospital records, where FTD is often recorded as another dementia. Some of the 100 are mislabelled and some real cases are missing.',
+            'So use the general cohort for diabetes. For FTD, use a disease-specific cohort that recruits patients and relatives through specialist clinics across many centers.',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Human data of either kind can suggest a mechanism. Testing it then needs a system you can manipulate, such as iPSC-derived neurons or mice.',
+        },
+      ],
+    },
+    checks: [
+      {
+        id: 'methods-4-c1',
+        conceptId: 'met.model-systems',
+        difficulty: 1,
+        prompt: 'What is an iPSC-derived neuron?',
+        answer: 2,
+        choices: [
+          {
+            text: 'A neuron removed from the brain of a patient during surgery',
+            explanation: 'Living human neurons are almost never available this way, which is the reason iPSC methods are used.',
+          },
+          {
+            text: 'A mouse neuron that carries an added human gene',
+            explanation: 'That describes a neuron from a [[transgenic]] mouse. iPSC-derived neurons are human cells.',
+          },
+          {
+            text: 'A neuron made in the lab from skin or blood cells of a person that were first reprogrammed into stem cells',
+            explanation: 'Correct. The adult cells are reprogrammed to [[iPSC|ipsc]] and then guided to become neurons that carry the genome of the donor.',
+          },
+          {
+            text: 'A cancer-derived cell line that happens to look like a neuron',
+            explanation: 'Such lines exist, but they are not derived from a specific person by reprogramming and they carry the abnormalities of the original tumor.',
+          },
+        ],
+      },
+      {
+        id: 'methods-4-c2',
+        conceptId: 'met.model-systems',
+        difficulty: 2,
+        prompt: 'What is a major limitation of iPSC-derived neurons for studying FTD?',
+        answer: 0,
+        choices: [
+          {
+            text: 'They resemble immature neurons, while FTD develops after decades of ageing',
+            explanation: 'Correct. Reprogramming resets the cells to an early state, so features of disease that depend on age may not appear in the dish.',
+          },
+          {
+            text: 'They do not carry the disease-causing variants of the patient',
+            explanation: 'They do. Carrying the genome of the donor, including any disease variant, is their main advantage.',
+          },
+          {
+            text: 'They cannot be treated with compounds or genetically edited',
+            explanation: 'They can be treated and edited freely. That manipulability is why they are used.',
+          },
+          {
+            text: 'They can only be made from brain tissue collected after death',
+            explanation: 'They are made from accessible cells such as skin or blood from living donors.',
+          },
+        ],
+      },
+      {
+        id: 'methods-4-c3',
+        conceptId: 'met.cohorts',
+        difficulty: 1,
+        prompt: 'Which description best fits a cohort study?',
+        answer: 3,
+        choices: [
+          {
+            text: 'Participants are randomly assigned to a drug or an inactive pill',
+            explanation: 'That is a randomized trial. In a cohort nothing is assigned by the researchers.',
+          },
+          {
+            text: 'A detailed account of one unusual patient',
+            explanation: 'That is a case report. A cohort involves many people followed in a planned way.',
+          },
+          {
+            text: 'Tissue from deceased donors is examined under a microscope',
+            explanation: 'That is a post-mortem tissue study, which gives a single end-stage snapshot.',
+          },
+          {
+            text: 'A defined group of people is followed over time to see who develops disease',
+            explanation: 'Correct. Information is collected before outcomes are known, and participants are observed, not treated.',
+          },
+        ],
+      },
+      {
+        id: 'methods-4-c4',
+        conceptId: 'met.cohorts',
+        difficulty: 2,
+        prompt: 'Why is a large general-population cohort such as UK Biobank a weak resource for studying FTD specifically?',
+        answer: 1,
+        choices: [
+          {
+            text: 'It contains no genetic data',
+            explanation: 'Genetic data on its participants is one of its main features.',
+          },
+          {
+            text: 'FTD is rare, so even half a million people include few cases, and those are not always correctly recorded',
+            explanation: 'Correct. Case numbers set the statistical power, and a rare disease gives few cases however large the [[cohort]].',
+          },
+          {
+            text: 'Its participants were too young at recruitment ever to develop dementia',
+            explanation: 'Participants were middle-aged at recruitment and are followed for decades, so dementia does occur among them.',
+          },
+          {
+            text: 'Cohorts cannot study brain diseases, because no brain tissue is collected',
+            explanation: 'Cohorts can study brain disease through genetics, blood samples, scans and health records without brain tissue.',
+          },
+        ],
+      },
+    ],
+    challenge: [
+      {
+        id: 'methods-4-x1',
+        conceptId: 'met.model-systems',
+        difficulty: 3,
+        prompt: 'A drug lowers tau clumps in a transgenic mouse that makes mutant human tau at several times the normal level. What is the most appropriate next conclusion?',
+        answer: 1,
+        choices: [
+          {
+            text: 'The drug will work in patients, because the mouse carries the human gene',
+            explanation: 'Carrying the human gene does not make the mouse brain, lifespan or tau level human. Many such results have not carried over.',
+          },
+          {
+            text: 'The effect might depend on the artificially high tau level, so it should be tested in a system with normal levels, such as patient-derived neurons',
+            explanation: 'Correct. Overexpression is a known weakness of this [[model system]]. Agreement in a model with a different weakness would make the result more convincing, and only human trials can settle it.',
+          },
+          {
+            text: 'Mouse results are irrelevant to human disease and should be disregarded',
+            explanation: 'Mouse studies are imperfect but informative. The right response is to check the result elsewhere, not to discard it.',
+          },
+          {
+            text: 'The drug should next be tested by applying it to post-mortem brain tissue',
+            explanation: 'Post-mortem tissue is no longer alive, so it cannot show a biological response to treatment over time.',
+          },
+        ],
+      },
+      {
+        id: 'methods-4-x2',
+        conceptId: 'met.cohorts',
+        difficulty: 3,
+        prompt: 'In a volunteer cohort, people who reported more exercise at enrollment later developed type 2 diabetes 30% less often. A commentator concludes that prescribing exercise would cut diabetes by 30% across the whole population. Which critique is strongest?',
+        answer: 3,
+        choices: [
+          {
+            text: 'The conclusion holds, because exercise was recorded before diabetes developed',
+            explanation: 'The right time order is necessary for causation but not enough. Something else could drive both exercise and lower risk.',
+          },
+          {
+            text: 'Cohorts cannot reliably record who develops diabetes',
+            explanation: 'Linked medical records capture a common, routinely diagnosed condition such as diabetes reasonably well.',
+          },
+          {
+            text: 'The only problem is that a cohort is too small to estimate a 30% difference',
+            explanation: 'Large cohorts estimate such differences precisely. Precision is not the issue. Interpretation is.',
+          },
+          {
+            text: 'The data are observational, so exercisers may differ in diet, weight or income, and volunteers may not represent the wider population',
+            explanation: 'Correct. Possible confounding undermines the causal claim, and the healthy-volunteer makeup of the cohort undermines the generalization.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ 5
+  {
+    id: 'methods-5',
+    strand: 'methods',
+    order: 5,
+    tier: 'proficient',
+    title: 'Reproducibility and analytic flexibility',
+    minutes: 8,
+    conceptIds: ['met.reproducibility', 'met.p-hacking'],
+    summary:
+      'Rerunning an analysis and repeating a study are different checks, and both are undermined when analysis choices are made after seeing the results.',
+    body: [
+      { type: 'h', text: 'Two different checks' },
+      {
+        type: 'p',
+        text: 'These terms are used inconsistently between fields. This course uses the common convention below.',
+      },
+      {
+        type: 'table',
+        head: ['Term', 'Same data?', 'Question'],
+        rows: [
+          ['[[Reproducibility]]', 'Yes: the original data and code', 'Do I get the same numbers the paper reports?'],
+          ['[[Replication]]', 'No: a new sample, often a new lab', 'Does the finding show up again?'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Reproducibility is the lower bar, and it still fails often: data are unavailable, software versions are unrecorded, a step was done by hand in a spreadsheet. Replication is the scientific test. A finding can be perfectly reproducible and still be a fluke of one sample. Large replication projects in psychology and in cancer biology found that a sizeable share of published findings did not hold up or came out much weaker.',
+      },
+      { type: 'h', text: 'Analytic flexibility' },
+      {
+        type: 'p',
+        text: 'Any dataset can be analyzed in many ways: which outcome to report, which samples to exclude, which variables to adjust for, when to stop collecting. Each choice can be defensible. The trouble starts when choices are made after seeing which give a small [[p-value]], the probability of data at least this extreme if there were no real effect. Trying options until one crosses p < 0.05 is [[p-hacking]]. It does not require dishonesty. It only requires stopping when the result looks right.',
+      },
+      {
+        type: 'p',
+        text: 'The arithmetic is unforgiving. With no real effect, one test gives a false positive 5% of the time. Twenty independent tests give at least one with probability 1 − 0.95²⁰ ≈ 64%. This is the [[multiple testing]] problem.',
+      },
+      {
+        type: 'p',
+        text: '[[HARKing]] is hypothesizing after the results are known: finding a pattern, then writing the paper as if you had predicted it. It disguises an exploratory result as a confirmation.',
+      },
+      { type: 'h', text: 'Defenses' },
+      {
+        type: 'list',
+        items: [
+          '**[[Preregistration]].** Before collecting or seeing the data, file a time-stamped public plan stating the hypothesis, sample size, primary outcome and analysis. Deviations are allowed but must be declared.',
+          '**Correction for multiple tests.** If you run many tests, use a stricter threshold.',
+          '**Sharing data and code.** Others can rerun the analysis, try other reasonable choices and find errors. Human data often cannot be fully public for privacy and consent reasons, so access may be controlled.',
+          '**Independent replication** before building on a result.',
+        ],
+      },
+      {
+        type: 'note',
+        kind: 'caution',
+        text: 'Preregistration does not ban exploration. It makes the line between planned and unplanned analyses visible, so readers can weigh them differently.',
+      },
+      {
+        type: 'note',
+        kind: 'key',
+        text: 'A p-value means what it claims only if the analysis was fixed before the data were seen. Ask of any result: how many other analyses could have been run, and would I have heard about them?',
+      },
+    ],
+    analogy: {
+      text: 'Reproducibility is a deterministic build: same source, same pinned dependencies, same output on any machine. Preregistration is writing the test before the code, so the test cannot be bent to fit whatever the code happens to do. P-hacking is editing the assertions until the suite goes green.',
+      breaksDown:
+        'A deterministic build says nothing about whether the program is correct, and reproducing the numbers in a paper likewise does not show that its conclusion is true. Replication has no build equivalent: a new sample of people or mice differs by chance, so "the same result" means a statistically consistent one, never identical output. And a test suite can be rerun for free, while a cohort or an animal study may be impossible to collect twice.',
+    },
+    workedExample: {
+      title: 'Counting the forking paths',
+      blocks: [
+        {
+          type: 'p',
+          text: 'A team tests whether a supplement improves blood sugar control in 80 people with type 2 diabetes. Suppose the supplement does nothing. The study was not preregistered, and the team has choices. One outcome is [[HbA1c]], a blood test reflecting average blood sugar over the past two to three months.',
+        },
+        {
+          type: 'table',
+          head: ['Choice', 'Options', 'Count'],
+          rows: [
+            ['Outcome', 'Fasting glucose, HbA1c, insulin level', '3'],
+            ['Exclusions', 'Keep everyone, or drop people who missed doses', '2'],
+            ['Adjustment', 'Adjust for body weight, or not', '2'],
+          ],
+        },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Total analyses: 3 × 2 × 2 = 12.',
+            'If the 12 were independent, the chance that at least one gives p < 0.05 is 1 − 0.95¹² ≈ 46%.',
+            'They reuse the same people, so they are correlated and the true figure is lower, but still far above the 5% a reader assumes.',
+            'The paper reports only: "HbA1c improved in participants who took every dose, after adjusting for body weight (p = 0.03)."',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Under a preregistered plan naming HbA1c in all participants as the single primary outcome, that sentence would have to be labelled as an unplanned secondary analysis, and readers would discount it accordingly.',
+        },
+      ],
+    },
+    checks: [
+      {
+        id: 'methods-5-c1',
+        conceptId: 'met.reproducibility',
+        difficulty: 1,
+        prompt: 'You download the data and code from a paper, run them, and get the same figures the authors published. What have you demonstrated?',
+        answer: 0,
+        choices: [
+          {
+            text: 'Reproducibility',
+            explanation: 'Correct. Same data plus same analysis giving the same output is [[reproducibility]].',
+          },
+          {
+            text: 'Replication',
+            explanation: '[[Replication]] needs new data. Rerunning the original data cannot show that the effect appears in a fresh sample.',
+          },
+          {
+            text: 'That the conclusion of the paper is true',
+            explanation: 'Matching numbers show the analysis was run as described. The conclusion could still rest on chance or on a flawed design.',
+          },
+          {
+            text: 'That the study was preregistered',
+            explanation: 'Preregistration is a plan filed before the study. Shared code tells you nothing about when the analysis was chosen.',
+          },
+        ],
+      },
+      {
+        id: 'methods-5-c2',
+        conceptId: 'met.reproducibility',
+        difficulty: 2,
+        prompt: 'A finding reproduces exactly from the original data but fails in three independent replication attempts. What is the most reasonable interpretation?',
+        answer: 2,
+        choices: [
+          {
+            text: 'The replication labs must have made errors, since the original analysis reproduces',
+            explanation: 'Reproducing the original computation says nothing about new samples. Three independent failures are hard to dismiss as error.',
+          },
+          {
+            text: 'The original authors must have fabricated their data',
+            explanation: 'Fraud is not needed to explain this. Chance and flexible analysis produce false positives in honest work.',
+          },
+          {
+            text: 'The original analysis was run as reported, but the effect was probably a chance result or specific to that one sample',
+            explanation: 'Correct. Reproducibility confirms the computation. Replication tests the claim, and here the claim did not survive.',
+          },
+          {
+            text: 'Reproducibility and replication disagree, so nothing can be concluded',
+            explanation: 'They answer different questions, so they do not conflict. Together they point to a correctly computed false positive.',
+          },
+        ],
+      },
+      {
+        id: 'methods-5-c3',
+        conceptId: 'met.p-hacking',
+        difficulty: 2,
+        prompt: 'Which scenario is an example of HARKing?',
+        answer: 3,
+        choices: [
+          {
+            text: 'A team registers its hypothesis and analysis plan before collecting data',
+            explanation: 'That is preregistration, the main defense against HARKing.',
+          },
+          {
+            text: 'A team repeats a published experiment in a new sample',
+            explanation: 'That is replication.',
+          },
+          {
+            text: 'A team reports all 30 outcomes it measured and applies a stricter significance threshold',
+            explanation: 'That is transparent reporting with correction for [[multiple testing]], which is good practice.',
+          },
+          {
+            text: 'A team scans 30 blood markers, finds one linked to dementia, and writes the introduction as if that marker had been its hypothesis from the start',
+            explanation: 'Correct. The hypothesis was created after seeing the results and presented as a prior prediction, which is what [[HARKing]] means.',
+          },
+        ],
+      },
+      {
+        id: 'methods-5-c4',
+        conceptId: 'met.p-hacking',
+        difficulty: 2,
+        prompt: 'What does preregistration accomplish?',
+        answer: 1,
+        choices: [
+          {
+            text: 'It guarantees that the result of the study will be correct',
+            explanation: 'A preregistered study can still be biased, underpowered or unlucky. Preregistration addresses one problem: undisclosed flexibility.',
+          },
+          {
+            text: 'It fixes the hypothesis and analysis plan in public before the data are seen, so later departures are visible',
+            explanation: 'Correct. Readers can tell which analyses were planned and which were chosen after the fact.',
+          },
+          {
+            text: 'It forbids any analysis that was not in the original plan',
+            explanation: 'Unplanned analyses are allowed. They must simply be labelled as exploratory.',
+          },
+          {
+            text: 'It means reviewers have checked the raw data',
+            explanation: 'Preregistration is a record of the plan. It involves no inspection of data, which do not yet exist.',
+          },
+        ],
+      },
+    ],
+    challenge: [
+      {
+        id: 'methods-5-x1',
+        conceptId: 'met.p-hacking',
+        difficulty: 3,
+        prompt: 'A study with no real effects tests 10 independent outcomes, each at the p < 0.05 threshold. What is the approximate probability that at least one outcome comes out "significant"?',
+        answer: 2,
+        choices: [
+          {
+            text: 'About 5%',
+            explanation: 'That is the false positive rate for a single test. With ten chances, the probability of at least one is much higher.',
+          },
+          {
+            text: 'About 50%',
+            explanation: 'This comes from adding 10 × 0.05. Probabilities of overlapping events do not simply add. The correct calculation is 1 − 0.95¹⁰.',
+          },
+          {
+            text: 'About 40%',
+            explanation: 'Correct. The chance that all ten are negative is 0.95¹⁰ ≈ 0.60, so the chance of at least one false positive is about 0.40.',
+          },
+          {
+            text: 'About 0.5%',
+            explanation: 'This divides 5% by 10, which would be the stricter per-test threshold used to correct for ten tests, not the chance of a false positive.',
+          },
+        ],
+      },
+      {
+        id: 'methods-5-x2',
+        conceptId: 'met.reproducibility',
+        difficulty: 3,
+        prompt: 'A paper shares its data and code. You rerun everything and all figures match. Reading the code, you see that 14 of 90 participants are dropped by a rule that is not mentioned in the paper. Rerunning with all 90 gives p = 0.20 instead of p = 0.04. What is the best summary?',
+        answer: 0,
+        choices: [
+          {
+            text: 'The paper is reproducible, and that reproducibility exposed an undisclosed analysis choice on which the result depends',
+            explanation: 'Correct. The numbers reproduce, so the paper passes that check, but the finding is fragile. Sharing code is what made the hidden choice visible.',
+          },
+          {
+            text: 'The paper is not reproducible, because the result changes when the analysis is changed',
+            explanation: 'Reproducibility means the same analysis gives the same output, which it did. Sensitivity to a different analysis is a separate problem.',
+          },
+          {
+            text: 'The finding is confirmed, because the published figures match exactly',
+            explanation: 'Matching figures confirm the computation only. A result that disappears when excluded participants are restored is not confirmed.',
+          },
+          {
+            text: 'The exclusion rule proves the authors committed fraud',
+            explanation: 'An unreported exclusion may have an innocent justification. It needs explaining, and the result should be treated as uncertain, but intent cannot be inferred.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ 6
+  {
+    id: 'methods-6',
+    strand: 'methods',
+    order: 6,
+    tier: 'proficient',
+    title: 'Strength of evidence and causal claims',
+    minutes: 9,
+    conceptIds: ['met.evidence-hierarchy', 'met.causal-inference'],
+    summary:
+      'Study designs differ in how well they rule out alternatives to a causal explanation, and Mendelian randomization uses inherited variants as a natural experiment when trials are impossible.',
+    body: [
+      { type: 'h', text: 'A rough ranking of study designs' },
+      {
+        type: 'table',
+        head: ['Design', 'What it is', 'Main weakness'],
+        rows: [
+          ['[[Case report]]', 'A description of one or a few patients', 'No comparison group'],
+          ['[[Case-control study]]', 'Compare people with a disease to people without', 'Choice of controls, and recall of past exposures'],
+          ['Cohort study', 'Follow people forward and see who develops disease', 'Confounding'],
+          ['[[Randomized controlled trial]]', 'Assign a treatment at random and compare outcomes', 'Costly and short. Impossible or unethical for many questions.'],
+          ['[[Meta-analysis]]', 'Statistically pool many studies of one question', 'Inherits the flaws of what it pools, and misses what was never published'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The first three are [[observational|observational-study]]: the researcher records but does not assign. Lower rows generally rule out more alternative explanations. This ranking is a rule of thumb for asking whether a treatment works. A careful cohort can beat a small sloppy trial, and a meta-analysis of biased studies gives a precise wrong answer.',
+      },
+      { type: 'h', text: 'Why association is not causation' },
+      {
+        type: 'p',
+        text: 'If A and B occur together, four explanations compete with "A causes B":',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Chance.** The pattern is noise.',
+          '**[[Confounding|confounder]].** A third factor causes both. Age raises the risk of both diabetes and dementia.',
+          '**[[Reverse causation]].** B causes A. Early, undiagnosed dementia can cause weight loss, which makes low weight look like a risk factor.',
+          '**Selection.** The way people entered the study created the link.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The [[Bradford Hill considerations]], from 1965, are features that make a causal reading more credible: a strong association, consistency across studies, cause preceding effect, a dose-response gradient, a plausible mechanism and supporting experiments. Only the time order is strictly required. The rest aid judgment and are not a checklist.',
+      },
+      { type: 'h', text: 'Mendelian randomization' },
+      {
+        type: 'p',
+        text: 'Trials are often impossible: nobody can be randomized to decades of obesity. [[Mendelian randomization]] (MR) uses a natural lottery instead. Which gene variants you inherit is settled at conception, roughly at random, and is not changed by later lifestyle or illness. So if variants that raise body mass index (BMI) also raise the rate of type 2 diabetes in proportion, that supports BMI as a cause and not just a marker. MR rests on three assumptions:',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          'The variants really do affect the exposure.',
+          'The variants are not tied to confounders of exposure and outcome, for example through ancestry differences.',
+          'The variants affect the outcome only through the exposure. This fails when a variant has other effects, called [[pleiotropy]], and it cannot be fully verified.',
+        ],
+      },
+      {
+        type: 'note',
+        kind: 'caution',
+        text: 'Mendelian randomization is not a randomized trial. It is an observational method resting on assumptions, and it estimates the effect of a small lifelong difference, which may not match the effect of a drug taken for a few years.',
+      },
+      {
+        type: 'note',
+        kind: 'key',
+        text: 'A causal claim needs something that stands in for random assignment: a trial, a natural experiment such as MR, or several independent lines of evidence that would fail in different ways.',
+      },
+    ],
+    analogy: {
+      text: 'Mendelian randomization is like discovering that an A/B test already ran by accident: long ago, users were bucketed by a hash of their account id into slightly different default settings. The hash was fixed at signup and has nothing to do with later behavior, so comparing buckets tells you what the setting causes.',
+      breaksDown:
+        'A hash bucket changes exactly one setting, and you can read the config to confirm it. A gene variant may change several things at once (pleiotropy), and there is no config to read. Variants also shift the exposure only slightly and for a whole lifetime, and ancestry can correlate with both the variant and the outcome, which a true random hash would not.',
+    },
+    workedExample: {
+      title: 'A one-variant Mendelian randomization estimate',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Question: does higher BMI cause type 2 diabetes? The numbers are invented for easy arithmetic. Effects on disease are given as [[log-odds|odds]], the logarithm of p ÷ (1 − p).',
+        },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Pick a variant known to raise BMI. In one large study, each copy raises BMI by 0.5 units on average.',
+            'In a separate study, each copy raises the log-odds of type 2 diabetes by 0.05.',
+            'If the variant acts on diabetes only through BMI, the effect of BMI is the ratio: 0.05 ÷ 0.5 = 0.10 log-odds per BMI unit.',
+            'Convert: e^0.10 ≈ 1.11. Each extra BMI unit multiplies the odds of diabetes by about 1.11.',
+            'Check assumption 3. Suppose the variant also acts directly in beta cells to lower insulin release. Then part of the 0.05 bypasses BMI, and the estimate is too high.',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Real analyses use many variants. If dozens of independent variants give similar ratios, a shared flaw is less likely, since all would need the same side effect. Published MR studies do support higher BMI as a cause of type 2 diabetes, in agreement with weight-loss trials.',
+        },
+      ],
+    },
+    checks: [
+      {
+        id: 'methods-6-c1',
+        conceptId: 'met.evidence-hierarchy',
+        difficulty: 1,
+        prompt: 'In which study design do the researchers decide, by a chance process, who receives the treatment?',
+        answer: 3,
+        choices: [
+          {
+            text: 'Cohort study',
+            explanation: 'In a cohort, people are observed as they live. Exposures are recorded, not assigned.',
+          },
+          {
+            text: 'Case-control study',
+            explanation: 'A case-control study compares people who already have or lack a disease. Nothing is assigned.',
+          },
+          {
+            text: 'Case report',
+            explanation: 'A case report describes what happened to individual patients, with no assignment and no comparison group.',
+          },
+          {
+            text: 'Randomized controlled trial',
+            explanation: 'Correct. Random assignment is the defining feature of a [[randomized controlled trial]], and it is what balances confounders between groups.',
+          },
+        ],
+      },
+      {
+        id: 'methods-6-c2',
+        conceptId: 'met.evidence-hierarchy',
+        difficulty: 2,
+        prompt: 'Why is a meta-analysis not automatically the strongest evidence on a question?',
+        answer: 1,
+        choices: [
+          {
+            text: 'Pooling studies always reduces the total sample size',
+            explanation: 'Pooling increases the total sample size, which is its main advantage.',
+          },
+          {
+            text: 'It inherits the biases of the studies it pools, and unpublished negative studies are missing from it',
+            explanation: 'Correct. Combining biased studies gives a precise but biased estimate, and [[publication bias]] tilts the available studies toward positive results.',
+          },
+          {
+            text: 'It contains no original data, so it does not count as evidence',
+            explanation: 'It analyzes real data from the underlying studies. A sound meta-analysis of sound trials is strong evidence.',
+          },
+          {
+            text: 'It can only combine case reports',
+            explanation: 'Meta-analyses most often combine trials or cohort studies. Case reports have no comparison to pool.',
+          },
+        ],
+      },
+      {
+        id: 'methods-6-c3',
+        conceptId: 'met.causal-inference',
+        difficulty: 2,
+        prompt: 'In a cohort, people with type 2 diabetes develop dementia more often than people without. Which explanation is an example of confounding?',
+        answer: 0,
+        choices: [
+          {
+            text: 'Older age raises the risk of both diabetes and dementia',
+            explanation: 'Correct. A third factor that drives both produces an association even if neither condition affects the other. That is what a [[confounder]] is.',
+          },
+          {
+            text: 'Early dementia changes eating habits, which leads to diabetes',
+            explanation: 'That is [[reverse causation]]: the supposed outcome causing the supposed exposure.',
+          },
+          {
+            text: 'High blood sugar damages blood vessels in the brain',
+            explanation: 'That is a causal mechanism from diabetes to dementia, the very claim that confounding would be an alternative to.',
+          },
+          {
+            text: 'The difference arose by chance in this particular sample',
+            explanation: 'Chance is a separate alternative explanation. Confounding is systematic and would recur in new samples.',
+          },
+        ],
+      },
+      {
+        id: 'methods-6-c4',
+        conceptId: 'met.causal-inference',
+        difficulty: 2,
+        prompt: 'Why can inherited genetic variants act as a substitute for random assignment in Mendelian randomization?',
+        answer: 2,
+        choices: [
+          {
+            text: 'Variants have such large effects that confounding becomes negligible',
+            explanation: 'Most variants used have small effects. The method relies on how variants are allocated, not on effect size.',
+          },
+          {
+            text: 'Genotypes are measured more accurately than lifestyle factors',
+            explanation: 'Accurate measurement helps but is not the logic of the method. An accurately measured exposure can still be confounded.',
+          },
+          {
+            text: 'They are allocated roughly at random at conception and are not altered by later lifestyle or disease',
+            explanation: 'Correct. This makes confounding by behavior and reverse causation much less likely, though the other assumptions still need to hold.',
+          },
+          {
+            text: 'Variants cause disease directly, so no exposure needs to be considered',
+            explanation: '[[Mendelian randomization]] requires the opposite: that the variant affects the outcome only through the exposure.',
+          },
+        ],
+      },
+    ],
+    challenge: [
+      {
+        id: 'methods-6-x1',
+        conceptId: 'met.causal-inference',
+        difficulty: 3,
+        prompt: 'A variant raises an exposure by 2 units per copy and raises the log-odds of a disease by 0.06 per copy. Under the Mendelian randomization assumptions, what is the estimated effect of the exposure on the disease, and what is the key caveat?',
+        answer: 1,
+        choices: [
+          {
+            text: '0.12 log-odds per unit, provided the variant is common',
+            explanation: 'This multiplies the two effects. The estimate is the outcome effect divided by the exposure effect, and variant frequency is not the key assumption.',
+          },
+          {
+            text: '0.03 log-odds per unit, valid only if the variant affects the disease solely through the exposure',
+            explanation: 'Correct. 0.06 ÷ 2 = 0.03. If the variant also reaches the disease by another route ([[pleiotropy]]), the ratio no longer measures the effect of the exposure.',
+          },
+          {
+            text: '0.06 log-odds per unit, valid because genotypes are fixed at conception',
+            explanation: 'This ignores that 0.06 corresponds to a 2-unit change in the exposure. Fixed genotypes help with reverse causation but do not rescale the estimate.',
+          },
+          {
+            text: 'About 33 log-odds per unit, valid only if the sample is large',
+            explanation: 'This inverts the ratio (2 ÷ 0.06). The estimate is outcome effect over exposure effect.',
+          },
+        ],
+      },
+      {
+        id: 'methods-6-x2',
+        conceptId: 'met.evidence-hierarchy',
+        difficulty: 3,
+        prompt: 'Cohort studies consistently find that people with higher levels of blood marker H have less disease. Mendelian randomization with variants that raise H shows no effect on disease, and a large randomized trial of a drug that raises H shows no benefit. What is the best overall reading?',
+        answer: 3,
+        choices: [
+          {
+            text: 'The cohorts include the most people, so their result should be preferred',
+            explanation: 'Sample size gives precision, not freedom from confounding. Many large cohorts can share the same confounder.',
+          },
+          {
+            text: 'The trial must have used the wrong dose, so H is still likely protective',
+            explanation: 'This explains away a failed prediction without evidence, and it ignores that the genetic result independently points the same way.',
+          },
+          {
+            text: 'The three kinds of study disagree, so no conclusion can be drawn',
+            explanation: 'The designs differ in how well they rule out confounding. Weighing them by that gives a clear answer.',
+          },
+          {
+            text: 'H is probably a marker and not a cause: the two methods that approximate random assignment agree, and the cohort association likely reflects confounding',
+            explanation: 'Correct. The trial and the genetic analysis have different weaknesses and both find no effect, which outweighs a consistent but confoundable observational association.',
+          },
+        ],
+      },
+    ],
+  },
 ];

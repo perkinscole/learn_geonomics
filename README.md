@@ -1,22 +1,98 @@
 # Bench to Code
 
-A personal adaptive course on the foundations of biomedical research for programmers, aimed at computational work on neurodegeneration and diabetes.
+A personal adaptive course on the foundations of biomedical research for programmers, aimed at computational work on neurodegeneration (FTD) and diabetes.
 
 ```bash
 npm install
 npm run dev     # local app
-npm test        # unit tests for the adaptive logic
+npm test        # unit tests for the adaptive logic and content integrity
 npm run build   # typecheck and production build
 ```
 
 ## Status
 
-Stage 1 of 5 is built: placement quiz, results and learning path. Lessons, the review queue, coding exercises and capstones follow.
+Built so far: placement quiz and results, 41 lessons with check and challenge questions, per-concept mastery, prerequisite and skip-ahead offers, glossary, research skills track. Still to come: daily review queue and dashboard, in-browser Python exercises, capstone projects, outside resources page.
 
 ## Layout
 
-- `src/content/` holds all course material as typed data (`types.ts` defines the schema).
-- `src/lib/` holds the adaptive logic as pure functions with tests, plus the storage module.
-- `src/state/` and `src/pages/` hold the React app.
+| Path | Contents |
+|---|---|
+| `src/content/` | All course material as typed data. No UI code. |
+| `src/lib/` | Adaptive logic as pure functions with tests, plus the storage module. |
+| `src/state/` | The app store (a reducer persisted through `lib/storage.ts`). |
+| `src/pages/`, `src/components/` | React UI. |
 
-A full guide to the content file format will be added with the lessons.
+Progress is saved in `localStorage` through `src/lib/storage.ts`. To use a different store, pass another `StorageBackend` to `loadState` and `saveState`. Settings has export and import of progress as JSON.
+
+## Content file format
+
+The schema is in `src/content/types.ts`. `src/content/index.ts` is the only place that gathers the files.
+
+| File | What it holds |
+|---|---|
+| `strands.ts` | The six strands and the wording for each placement level. |
+| `concepts.ts` | Concepts: id, name, one-line summary, prerequisite concept ids. Mastery is tracked per concept. |
+| `lessons/<track>.ts` | Full lessons for one track, including their questions. |
+| `glossary/<track>.ts` | Glossary entries. All files are merged; on a duplicate id the first file listed in `index.ts` wins. |
+| `questions/placement.ts` | The placement pool. |
+
+### A lesson
+
+```ts
+{
+  id: 'cell-7',                 // "<track>-<order>"
+  strand: 'cell',
+  order: 7,                     // consecutive within the track
+  tier: 'proficient',           // placement level that starts here
+  title: 'Epigenetics',
+  minutes: 8,
+  conceptIds: ['cell.dna-methylation', 'cell.histone-marks'],
+  summary: 'One sentence for lesson lists.',
+  body: [ /* Block[] */ ],
+  analogy: { text: '...', breaksDown: '...' },   // optional
+  workedExample: { title: '...', blocks: [ /* Block[] */ ] },
+  checks: [ /* 3 to 5 LessonQuestion */ ],
+  challenge: [ /* harder LessonQuestion, offered after acing the checks */ ],
+}
+```
+
+Blocks are `p`, `h`, `list`, `code`, `table`, `note` (kind `key`, `caution` or `open-question`) and `figure` (one of the built-in plots).
+
+Inline markup works in any text field: `**bold**`, `*italic*`, `` `code` ``, `[[term]]` (a glossary link matched on an entry's name or alias) and `[[shown text|entry-id]]`.
+
+### A question
+
+```ts
+{
+  id: 'cell-7-c1',              // "-c1".. for checks, "-x1".. for challenge
+  conceptId: 'cell.dna-methylation',   // must be one of the lesson's concepts
+  difficulty: 2,                // 1 easy, 2 medium, 3 hard
+  prompt: '...',
+  choices: [                    // exactly four; shuffled when shown
+    { text: '...', explanation: 'Why this is right or wrong.' },
+  ],
+  answer: 0,                    // index of the correct choice
+}
+```
+
+### Adding a lesson
+
+1. Add its concepts to `concepts.ts` (each concept belongs to exactly one lesson).
+2. Append the lesson to the track's file in `lessons/`.
+3. Add any new `[[linked]]` terms to a file in `glossary/`.
+4. Run `npm test`. `src/content/content.test.ts` checks ids, concept references, question shape and that every glossary link resolves, and names the id to fix.
+
+To add a whole track file, also import it in `src/content/index.ts`.
+
+## Adaptive logic
+
+| Module | Rule |
+|---|---|
+| `lib/placement.ts` | Four questions per strand, starting at medium; up one difficulty after a correct answer, down one otherwise. Proficient needs two hard questions right, developing needs two at medium or above. |
+| `lib/mastery.ts` | Per concept: `score += rate × (outcome − score)`. Hard questions answered correctly raise it more; easy questions missed lower it more. |
+| `lib/path.ts` | A lesson is skipped if its tier is below the placement level or all its concepts are at 80% or more. Research skills lesson *n* opens after 2 × (*n* − 1) strand lessons. |
+| `lib/lessons.ts` | Two misses in a row on a concept trigger an offer of the lesson teaching its prerequisite. A lesson counts as complete with at least half its checks right; all right unlocks the challenge and skip-ahead. |
+
+## Content accuracy
+
+Lesson content is written to stay within textbook science and marks unsettled questions with "Not settled science" notes. It has not been reviewed by a domain expert, and identifiers, coordinates and figures were not checked against live databases. Treat it as a study aid and verify anything you rely on.
