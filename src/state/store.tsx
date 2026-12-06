@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
-import { placementQuestions, strandIds } from '../content';
+import { lessonById, placementQuestions, strandIds } from '../content';
 import type { Difficulty } from '../content';
 import { recordAnswer, type Outcome } from '../lib/mastery';
 import { answerPlacement, isComplete, levelsByStrand, startPlacement } from '../lib/placement';
+import { enrollShaky, recordActivity, scheduleReview, toDay } from '../lib/review';
 import { emptyState, loadState, saveState, type AppState } from '../lib/storage';
 
 type Action =
@@ -38,6 +39,7 @@ function reducer(state: AppState, action: Action): AppState {
       return {
         ...state,
         mastery,
+        activity: recordActivity(state.activity, toDay(new Date())),
         placement: {
           session: null,
           result: { completedAt: now, levels: levelsByStrand(strandIds, session.answers), answers: session.answers },
@@ -47,11 +49,19 @@ function reducer(state: AppState, action: Action): AppState {
     case 'placement/retake':
       return { ...state, placement: { session: startPlacement(strandIds, placementQuestions), result: null } };
     case 'answer/record': {
-      const now = new Date().toISOString();
+      const date = new Date();
+      const now = date.toISOString();
+      const today = toDay(date);
       const prev = state.questionLog[action.questionId];
+      const updated = recordAnswer(state.mastery, action.conceptId, action.difficulty, action.outcome, now);
+      const concept = updated[action.conceptId];
       return {
         ...state,
-        mastery: recordAnswer(state.mastery, action.conceptId, action.difficulty, action.outcome, now),
+        activity: recordActivity(state.activity, today),
+        mastery: {
+          ...updated,
+          [action.conceptId]: { ...concept, review: scheduleReview(concept.review, action.outcome, today) },
+        },
         questionLog: {
           ...state.questionLog,
           [action.questionId]: { seen: (prev?.seen ?? 0) + 1, lastSeen: now, lastOutcome: action.outcome },
@@ -60,8 +70,10 @@ function reducer(state: AppState, action: Action): AppState {
     }
     case 'lesson/complete': {
       const prev = state.lessonProgress[action.lessonId];
+      const conceptIds = lessonById[action.lessonId]?.conceptIds ?? [];
       return {
         ...state,
+        mastery: enrollShaky(state.mastery, conceptIds, toDay(new Date())),
         lessonProgress: {
           ...state.lessonProgress,
           [action.lessonId]: {

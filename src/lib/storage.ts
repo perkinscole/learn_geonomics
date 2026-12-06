@@ -1,6 +1,7 @@
 import type { Level, StrandId } from '../content/types';
 import type { MasteryMap } from './mastery';
 import type { PlacementAnswer, PlacementSession } from './placement';
+import { emptyActivity, type Activity } from './review';
 
 // Persistence layer. The app only talks to the functions below; to move to a
 // different store (IndexedDB, a server), supply another StorageBackend.
@@ -40,6 +41,8 @@ export interface AppState {
   lessonProgress: Record<string, LessonProgress>;
   /** Per-question history, used to avoid repeating recently seen questions. */
   questionLog: Record<string, QuestionLogEntry>;
+  /** Day-by-day activity for the streak. */
+  activity: Activity;
 }
 
 export interface StorageBackend {
@@ -65,7 +68,7 @@ export const localStorageBackend: StorageBackend = {
 };
 
 export function emptyState(): AppState {
-  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {} };
+  return { version: STATE_VERSION, placement: { session: null, result: null }, mastery: {}, lessonProgress: {}, questionLog: {}, activity: emptyActivity() };
 }
 
 /** Parse saved or imported JSON. Throws with a readable message if it is not usable. */

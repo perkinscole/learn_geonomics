@@ -11,7 +11,7 @@ npm run build   # typecheck and production build
 
 ## Status
 
-Built so far: placement quiz and results, 41 lessons with check and challenge questions, per-concept mastery, prerequisite and skip-ahead offers, glossary, research skills track. Still to come: daily review queue and dashboard, in-browser Python exercises, capstone projects, outside resources page.
+Built so far: placement quiz and results, 41 lessons with check and challenge questions, per-concept mastery, prerequisite and skip-ahead offers, glossary, research skills track, daily review queue with spaced repetition, and a dashboard with strand mastery, streak and next lesson. Still to come: in-browser Python exercises, capstone projects, outside resources page.
 
 ## Layout
 
@@ -92,6 +92,8 @@ To add a whole track file, also import it in `src/content/index.ts`.
 | `lib/mastery.ts` | Per concept: `score += rate × (outcome − score)`. Hard questions answered correctly raise it more; easy questions missed lower it more. |
 | `lib/path.ts` | A lesson is skipped if its tier is below the placement level or all its concepts are at 80% or more. Research skills lesson *n* opens after 2 × (*n* − 1) strand lessons. |
 | `lib/lessons.ts` | Two misses in a row on a concept trigger an offer of the lesson teaching its prerequisite. A lesson counts as complete with at least half its checks right; all right unlocks the challenge and skip-ahead. |
+
+| `lib/review.ts` | Spaced repetition per concept. A miss schedules the concept for tomorrow and lowers its ease; a correct answer when due grows the interval (1, 3, 7, 17, 42 days and on). A correct answer before the due date leaves the schedule alone. Concepts under 60% at the end of a lesson are enrolled. The daily queue is capped at 20, most overdue first. The streak counts consecutive days with at least one answered question. |
 
 ## Content accuracy
 
